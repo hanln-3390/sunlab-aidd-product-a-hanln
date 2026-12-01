@@ -19,7 +19,9 @@
 | GitHub Project | https://github.com/users/hanln-3390/projects/1 |
 | Báo cáo HTML của skill chấm SWP | [reports/](reports/) ({{var:SWP_REPORT_FILE}}) |
 
-Đã mở thử repo, Project và báo cáo HTML bằng cửa sổ ẩn danh (không đăng nhập): {{var:INCOGNITO_CHECK}}.
+Báo cáo HTML xem trực tiếp (GitHub Pages): {{var:SWP_REPORT_PAGES_URL}}
+
+**Kiểm truy cập không đăng nhập:** {{var:INCOGNITO_CHECK}}
 
 ## Cấu trúc repo
 
@@ -37,6 +39,10 @@
 | scripts/ | Script: kiểm backlog, đẩy GitHub, đối chiếu độ phủ spec, lấy dữ liệu chấm SWP, ghi SWP / giờ, giả lập sprint, render tài liệu |
 | docs-src/ | Bản nguồn của các file .md ở gốc (token `[[mã]]` được đổi thành link issue) |
 | _work/ | Dữ liệu trung gian: trạng thái đẩy GitHub, baseline LAB-1 tính lại, dữ liệu chấm SWP, review log |
+| .gitignore | Bỏ qua cache Python và log chạy script |
+| .nojekyll | Cho GitHub Pages phục vụ file nguyên trạng (để mở báo cáo HTML) |
+
+Không có thư mục `skills/`: bài dùng nguyên skill `tkm:estimate-swp` của Takumi kit, không viết mới hay sửa skill. Các script riêng của bài nằm ở `scripts/`.
 
 ## Spec → epic
 

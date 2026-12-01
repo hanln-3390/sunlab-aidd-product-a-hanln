@@ -19,7 +19,9 @@
 | GitHub Project | https://github.com/users/hanln-3390/projects/1 |
 | Báo cáo HTML của skill chấm SWP | [reports/](reports/) (reports/swp-report.html) |
 
-Đã mở thử repo, Project và báo cáo HTML bằng cửa sổ ẩn danh (không đăng nhập): Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**.
+Báo cáo HTML xem trực tiếp (GitHub Pages): https://hanln-3390.github.io/sunlab-aidd-product-a-hanln/reports/swp-report.html
+
+**Kiểm truy cập không đăng nhập:** Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**
 
 ## Cấu trúc repo
 
@@ -37,6 +39,10 @@
 | scripts/ | Script: kiểm backlog, đẩy GitHub, đối chiếu độ phủ spec, lấy dữ liệu chấm SWP, ghi SWP / giờ, giả lập sprint, render tài liệu |
 | docs-src/ | Bản nguồn của các file .md ở gốc (token `[[mã]]` được đổi thành link issue) |
 | _work/ | Dữ liệu trung gian: trạng thái đẩy GitHub, baseline LAB-1 tính lại, dữ liệu chấm SWP, review log |
+| .gitignore | Bỏ qua cache Python và log chạy script |
+| .nojekyll | Cho GitHub Pages phục vụ file nguyên trạng (để mở báo cáo HTML) |
+
+Không có thư mục `skills/`: bài dùng nguyên skill `tkm:estimate-swp` của Takumi kit, không viết mới hay sửa skill. Các script riêng của bài nằm ở `scripts/`.
 
 ## Spec → epic
 
