@@ -1,0 +1,279 @@
+epics:
+  - epic:
+      key: E03
+      title: "F03 Tiếp nhận lot & thẩm định"
+      lab1: F03
+      specs: [C001–C006, LOT-01~07, ADR-007, GAP-19, GAP-25, Q&A No.14]
+      summary: "Nhập lot trên tablet (offline), in nhãn Brother, thẩm định bằng mắt có ảnh, danh sách / chi tiết / điều chỉnh lot, màn đồng bộ offline."
+    items:
+      - key: F03-01
+        kind: story
+        title: "C001 tiếp nhận lot trên tablet"
+        specs: [C001, LOT-02, LOT-05, wireframe C001]
+      - key: F03-01a
+        parent: F03-01
+        title: "API LOT-02 / LOT-05: 出荷者 phải là 卸売業者 有効, client_request_id, business_date"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S3
+        specs: [LOT-02, LOT-05, GAP-25, DD-07]
+        deps: [F00-04]
+        scope:
+          - "Server từ chối SHIPPER_NOT_ACTIVE; mã lot chính thức YYMMDD-<mã bến>-NNNN cấp khi 受付確定"
+        done:
+          - "Test cấp mã đồng thời không trùng; test 卸売 hết hạn"
+      - key: F03-01b
+        parent: F03-01
+        title: "Màn C001 trên tablet với outbox offline"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S3
+        specs: [C001, wireframe C001, ADR-007]
+        deps: [F00-05b, F00-10b]
+        scope:
+          - "Nhập nhanh theo bến; danh sách 出荷者 chỉ gồm 卸売 有効; trạng thái chờ gửi"
+        done:
+          - "Khớp wireframe C001; E2E online và offline"
+      - key: F03-01c
+        parent: F03-01
+        title: "In nhãn lot trên máy in Brother từ trình duyệt (in lần đầu, in lại)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S3
+        specs: [C001, C004 (in lại), Q&A No.14]
+        scope:
+          - "Mẫu nhãn theo khổ giấy máy in; đếm số lần in"
+        done:
+          - "In thử trên máy in thật; bản PDF nhãn đúng khổ"
+      - key: F03-02
+        kind: story
+        title: "C004 thẩm định bằng mắt (目利き・下見)"
+        specs: [C004, LOT-06, wireframe C004]
+      - key: F03-02a
+        parent: F03-02
+        title: "API LOT-06 record_judgment: kiểm ngày chưa khóa cả khi không đổi trạng thái lot"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S3
+        specs: [LOT-06, GAP-19, BR-CLOSE-01]
+        deps: [F00-04, F13-01b]
+        scope:
+          - "Nhận client_request_id, business_date, attachment_ids; ngày đã khóa → DAY_CLOSED"
+        done:
+          - "Test sửa thẩm định sau khóa sổ bị chặn (lỗ hổng của prototype)"
+      - key: F03-02b
+        parent: F03-02
+        title: "Màn C004 trên tablet: chụp ảnh, offline, in lại nhãn"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S3
+        specs: [C004, wireframe C004]
+        deps: [F13-01d, F00-05b]
+        scope:
+          - "Kết quả thẩm định do người nhập; hệ thống không chấm chất lượng (CAP-HUMAN-01)"
+        done:
+          - "Khớp wireframe C004; ảnh nén trước khi gửi"
+      - key: F03-03
+        title: "C002 / C003 danh sách và chi tiết lot (kèm thẩm định mới nhất, ảnh, giao dịch)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S3
+        specs: [C002, C003, LOT-01, LOT-03]
+        scope:
+          - "Lọc theo trạng thái / ngày / người tạo; chi tiết có audit lot"
+        done:
+          - "E2E từ danh sách sang chi tiết"
+      - key: F03-04
+        title: "C005 điều chỉnh thuộc tính lot và LOT-07 công khai lot: rà soát, bổ sung test"
+        layer: BE
+        proto: As-built
+        role: BE-03
+        sprint: S3
+        specs: [C005, LOT-04, LOT-07, FR-LOT-04]
+        scope:
+          - "Bắt buộc lý do; audit trước / sau; chỉ 下見済 mới công khai"
+        done:
+          - "Test DB function cho 2 thao tác; không đổi hành vi as-built"
+      - key: F03-05
+        title: "C006 màn trạng thái đồng bộ offline"
+        layer: FE
+        proto: New
+        role: FE-02
+        sprint: S3
+        specs: [C006, ADR-007, GAP-07]
+        deps: [F00-05c]
+        scope:
+          - "Danh sách thao tác chờ gửi / lỗi / 競合 của người dùng hiện tại; gửi lại hoặc hủy"
+        done:
+          - "E2E khi có thao tác DAY_CLOSED"
+  - epic:
+      key: E04
+      title: "F04 Giao dịch thỏa thuận (相対取引)"
+      lab1: F04
+      specs: [D001–D004, TRD-01~07, DT-01, COM-02]
+      summary: "Nhập, xác nhận, hủy giao dịch 相対 — nguồn giá trị giao dịch chính của chợ."
+    items:
+      - key: F04-01
+        title: "D001 nhập giao dịch 相対, tìm người mua theo カナ"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S4
+        specs: [D001, TRD-02, TRD-04, TRD-05, wireframe D001]
+        deps: [F04-02]
+        scope:
+          - "Lưu nháp / gửi chờ xác nhận; chọn lot còn số lượng khả dụng"
+        done:
+          - "Khớp wireframe D001; E2E tạo → gửi"
+      - key: F04-02
+        title: "COM-02 bổ sung name_kana và index tìm kiếm người mua"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S4
+        specs: [COM-02, Database Design › participants]
+        scope:
+          - "Tìm theo tiền tố カナ / mã; chỉ trả người mua đang 有効"
+        done:
+          - "p95 tìm kiếm < 300 ms với 420 hồ sơ"
+      - key: F04-03
+        kind: story
+        title: "DT-01 xác nhận giao dịch (D002 trong D004)"
+        specs: [DT-01, D002, D004, TRD-06]
+      - key: F04-03a
+        parent: F04-03
+        title: "confirm_trade: rà soát kiểm tư cách tại thời điểm xác nhận, số lượng, ngày khóa, cấp số"
+        layer: BE
+        proto: As-built
+        role: BE-01
+        sprint: S4
+        specs: [DT-01, Function spec › confirm_trade, FR-PARTY-02, FR-LOT-03]
+        scope:
+          - "Đối chiếu DB function hiện có với Detail Design; bổ sung test thiếu"
+        done:
+          - "Test DB function đủ nhánh lỗi trong Detail Design DT-01"
+      - key: F04-03b
+        parent: F04-03
+        title: "Test đồng thời: 2 người xác nhận cùng lot vượt số lượng khả dụng"
+        layer: QA
+        proto: As-built
+        role: QA-02
+        sprint: S4
+        specs: [DT-01, FR-LOT-03]
+        scope:
+          - "Chạy song song nhiều request trên Supabase local"
+        done:
+          - "Không bao giờ âm số lượng; người thua nhận lỗi số lượng"
+      - key: F04-03c
+        parent: F04-03
+        title: "Màn D004 khu xác nhận: hiển thị tư cách người mua và số lượng còn lại"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S4
+        specs: [D004, wireframe D004]
+        scope:
+          - "Xác nhận bắt buộc online; nút khóa khi người mua hết hiệu lực"
+        done:
+          - "Khớp wireframe D004"
+      - key: F04-04
+        title: "D003 danh sách giao dịch, lọc kind / status / entry_type / người mua / ngày"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S4
+        specs: [D003, TRD-01]
+        scope:
+          - "Gồm cả giao dịch せり và 相対; xuất CSV có audit"
+        done:
+          - "E2E lọc theo từng tiêu chí"
+      - key: F04-05
+        title: "Hủy giao dịch chưa khóa sổ, hoàn số lượng (TRD-07): rà soát và bổ sung test"
+        layer: BE
+        proto: As-built
+        role: BE-02
+        sprint: S4
+        specs: [TRD-07, FR-AITAI-03]
+        scope:
+          - "Bắt buộc lý do; ngày đã khóa → phải đi đường đính chính"
+        done:
+          - "Test hoàn số lượng và chặn ngày đã khóa"
+  - epic:
+      key: E05
+      title: "F05 Ghi nhận kết quả せり"
+      lab1: F05
+      specs: [E001, E002, TRD-08, TRD-09, DT-02, GAP-08, GAP-17, Q&A No.11]
+      summary: "Nhập gộp kết quả せり theo lot sau phiên (con người quyết định giá), chống trùng khi gửi lại."
+    items:
+      - key: F05-01
+        kind: story
+        title: "E001 nhập gộp kết quả せり theo lot"
+        specs: [E001, TRD-09, DT-02, Q&A No.11]
+      - key: F05-01a
+        parent: F05-01
+        title: "API TRD-09 nhập nhiều dòng, client_request_id UNIQUE từng dòng"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S4
+        specs: [TRD-09, GAP-08, DT-02]
+        deps: [F00-04]
+        scope:
+          - "Mỗi dòng gọi record_seri_result; dòng lỗi không làm hỏng dòng hợp lệ; trả kết quả từng dòng"
+        done:
+          - "Test gửi lại cả lô sau timeout không sinh giao dịch trùng"
+      - key: F05-01b
+        parent: F05-01
+        title: "record_seri_result: đọc tham số, cảnh báo nhập sau SERI_RESULT_ENTRY_DEADLINE_MIN"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S4
+        specs: [DT-02, GAP-17, ADR-004, TRD-08 (ghi 1 kết quả dùng chung function)]
+        deps: [F09B-01]
+        scope:
+          - "Quá hạn chỉ cảnh báo, không chặn; ghi cờ quá hạn vào audit"
+        done:
+          - "Test trước / sau hạn"
+      - key: F05-01c
+        parent: F05-01
+        title: "Màn E001 lưới nhập gộp (hoàn thiện màn rút gọn)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S4
+        specs: [E001, wireframe E001]
+        deps: [F05-01a]
+        scope:
+          - "Nhập bằng bàn phím, đánh dấu dòng lỗi, gửi lại dòng lỗi"
+        done:
+          - "Khớp wireframe E001"
+      - key: F05-01d
+        parent: F05-01
+        title: "Test idempotency và lỗi từng dòng của nhập gộp せり"
+        layer: QA
+        proto: New
+        role: QA-01
+        sprint: S4
+        specs: [TRD-09, GAP-08]
+        scope:
+          - "Mất mạng giữa chừng, gửi lại, dòng trùng lot, người mua hết hạn"
+        done:
+          - "Kết quả test ghi vào test report sprint"
+      - key: F05-02
+        title: "E002 danh sách và lịch sử sửa kết quả せり"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S4
+        specs: [E002, FR-SERI-03]
+        scope:
+          - "Hiển thị lịch sử sửa từ audit, ai sửa, lúc nào"
+        done:
+          - "E2E xem lịch sử sau đính chính"

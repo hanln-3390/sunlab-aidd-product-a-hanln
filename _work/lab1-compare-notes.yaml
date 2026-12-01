@@ -1,0 +1,99 @@
+# Phần so sánh LAB-1 ↔ LAB-5 (dùng bởi scripts/build-lab1-comparison.py)
+# groups = nhóm trong _work/lab1-wbs-baseline.json (by_group); wbs_rows = số dòng Excel của WBS LAB-1; epics = epic LAB-5
+# unchanged: true = phần không break thành issue, LAB-5 giữ nguyên số LAB-1
+parts:
+  - name: "F00 Nền tảng chung → [[E00]]"
+    groups: [F00]
+    epics: [E00]
+    why: "Khung API, audit, xác thực đã có trong prototype nên LAB-5 chỉ chuẩn hóa / bổ sung (PREMISE AS-L5-04). Dịch vụ đính kèm (LAB-1 tính ở F00) chuyển sang E13. Tăng lại một phần vì khung offline PWA tách 4 sub-issue và có khung worker ngoài Vercel (ADR-007, ADR-008)"
+  - name: "F01 Xác thực & tài khoản → [[E01]]"
+    groups: [F01]
+    epics: [E01]
+    why: "Thêm MFA, khóa tạm, timeout chi tiết theo ADR-009; thêm API + màn M004 quản lý master (PREMISE S-04); thêm task test phân quyền 7 vai trò × 82 API"
+  - name: "F02 Người tham gia → [[E02]]"
+    groups: [F02]
+    epics: [E02]
+    why: "Gần bằng. CRUD đã có trong prototype, nhưng thêm DT-08 rẽ nhánh theo căn cứ (ADR-006) và import CSV gia hạn (PREMISE S-01) được tách task rõ"
+  - name: "F03 Lot & thẩm định → [[E03]]"
+    groups: [F03]
+    epics: [E03]
+    why: "Tiếp nhận lot, thẩm định, state machine lot đã có trong prototype (AS-L5-04); LAB-5 chỉ sửa GAP-19 / GAP-25 và làm màn tablet. Phần offline tính ở E00, ảnh ở E13"
+  - name: "F04 Giao dịch 相対 → [[E04]]"
+    groups: [F04]
+    epics: [E04]
+    why: "confirm_trade và các API nhập / sửa / hủy là As-built, chỉ rà soát + test đồng thời (AS-L5-04)"
+  - name: "F05 Kết quả せり → [[E05]]"
+    groups: [F05]
+    epics: [E05]
+    why: "Gần bằng: ghi 1 kết quả đã có, nhưng thêm nhập gộp TRD-09 có idempotency (GAP-08) và cảnh báo hạn nhập (GAP-17)"
+  - name: "F06 Đính chính → [[E06]]"
+    groups: [F06]
+    epics: [E06]
+    why: "request_correction đã có; phần mới là duyệt cấp 2 + 赤伝 / 黒伝 (DT-03), đã tách 5 sub-issue"
+  - name: "F07 Giao hàng → [[E07]]"
+    groups: [F07]
+    epics: [E07]
+    why: "record_delivery và ngoại lệ đã có (AS-L5-04). Thêm 2 task ràng buộc 完納奨励金: ngày hoàn tất giao hàng và chuyển kỳ (PREMISE S-02)"
+  - name: "F08 Đối chiếu & chốt sổ → [[E08]]"
+    groups: [F08]
+    epics: [E08]
+    why: "Khóa ngày, đối chiếu đã có; phần mới là mở lại chốt sổ (GAP-15), worker SFTP Shift_JIS (GAP-03), SLA ngày nghiệp vụ"
+  - name: "F09 Tiền thưởng & quy định → [[E09A]] + [[E09B]]"
+    groups: [F09]
+    epics: [E09A, E09B]
+    why: "Tăng: LAB-1 có 1 dòng 'engine tiền thưởng'; LAB-5 tách 完納奨励金 thành 19 task theo từng biến, thêm nhập file thanh toán (JOB-07), bộ dữ liệu vàng, đổi căn cứ kỳ (PREMISE S-02), bỏ kỳ migrate (S-03), kiểm trả đủ (AS-L5-01); E09B thêm tham số hóa 業務規程 (A-1 của LAB-4, chưa có ở LAB-1)"
+  - name: "F10 Báo cáo → [[E10]]"
+    groups: [F10]
+    epics: [E10]
+    why: "Khung báo cáo đã có; skill chấm mỗi issue 2 báo cáo thấp hơn mức 1,5 ngày / báo cáo của LAB-1. **Rủi ro ước thiếu**: 12 báo cáo chưa có thiết kế chi tiết (PREMISE AS-L5-02) nên SWP chỉ dựa trên tiêu đề / phạm vi — xem lại sau F10-01"
+  - name: "F11 Thông báo → [[E11]]"
+    groups: [F11]
+    epics: [E11]
+    why: "Tăng: thêm outbox email có retry (GAP-04), màn K002 / K003 và API cấu hình thông báo chưa có trong thiết kế (PREMISE S-04)"
+  - name: "F12 Audit → [[E12]]"
+    groups: [F12]
+    epics: [E12]
+    why: "L001 / L002 đã có; chỉ thêm audit xem thông tin cá nhân (GAP-24), test hiệu năng và L003"
+  - name: "F13 Chứng từ → [[E13]]"
+    groups: [F13]
+    epics: [E13]
+    why: "Tăng vì dịch vụ đính kèm chuyển từ F00 sang đây, cộng sao lưu 15 phút và lưu trữ lạnh 3 năm (JOB-08 / 09, ADR-010) mà LAB-1 chưa tách"
+  - name: "F14 Migration + 2 rehearsal → [[E14]]"
+    groups: [F14]
+    wbs_rows: [80, 81]
+    epics: [E14]
+    why: "Giảm, nhưng là **phần có rủi ro ước thiếu**: skill chấm theo cấu trúc issue, không thấy khối lượng dữ liệu bẩn của 6 nguồn Excel và 525.000 giao dịch mà LAB-1 ước theo kinh nghiệm. Giữ dự phòng trong phần chênh tổng (xem dưới)"
+  - name: "Hạ tầng + NFR → [[E15]]"
+    groups: ["3. Hạ tầng"]
+    wbs_rows: [73]
+    epics: [E15]
+    why: "LAB-1 dựng AWS (VPC, ECS, RDS Multi-AZ, Terraform, DR Osaka); LAB-4 đổi sang Vercel + Supabase managed (DD-05, ADR-001 / 002) nên bớt việc dựng hạ tầng; thêm worker có IP tĩnh và test hiệu năng / bảo mật tách task"
+  - name: "Detail design (9 dòng 'Detail design' trong WBS sprint)"
+    wbs_rows: [28, 32, 38, 42, 48, 54, 58, 62, 68]
+    lab5_hours: 0
+    why: "Đã làm ở LAB-4 (bộ spec nộp 01/12/2026). Phần thiết kế còn thiếu đã thành task Doc trong epic: F10-01, F11-04, F14-01"
+  - name: "Khởi động + basic design"
+    groups: ["1. Khởi động & Discovery", "2. Basic design"]
+    unchanged: true
+    why: "Không break thành issue (không xuất phát từ spec LAB-4) — giữ nguyên LAB-1"
+  - name: "Kiểm thử hệ thống (test design, test theo sprint, SIT)"
+    groups: ["5. Kiểm thử"]
+    minus_wbs_rows: [80, 81]
+    unchanged: true
+    why: "Giữ nguyên LAB-1; 2 rehearsal migration đã chuyển vào E14"
+  - name: "UAT"
+    groups: ["6. UAT"]
+    unchanged: true
+    why: "Giữ nguyên LAB-1"
+  - name: "Đào tạo & go-live (gồm cutover)"
+    groups: ["7. Đào tạo & Go-live"]
+    unchanged: true
+    why: "Giữ nguyên LAB-1; kịch bản cutover (F14-10) là tài liệu, phần chạy cutover vẫn ở đây"
+  - name: "Hypercare"
+    groups: ["8. Hypercare"]
+    unchanged: true
+    why: "Giữ nguyên LAB-1"
+  - name: "Quản lý dự án"
+    groups: ["9. Quản lý dự án"]
+    unchanged: true
+    why: "Giữ nguyên LAB-1"

@@ -1,0 +1,29 @@
+# Kịch bản giả lập Sprint 1 (11/01–22/01/2027, 10 ngày làm việc). Ngày d1 = 11/01 … d10 = 22/01.
+# status: Done | In Review | In Progress | Blocked | Todo · done_day: ngày chuyển Done (chỉ với Done)
+# note: diễn biến thực tế (dùng cho progress-report và comment trên issue)
+sprint: "Sprint 1"
+days: ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15",
+       "2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22"]
+report_date: "2027-01-22"
+issues:
+  F15-01: {status: Done, done_day: 3, note: "Đúng kế hoạch"}
+  F15-02: {status: Done, done_day: 6, note: "Trễ 2 ngày: STG / PROD chờ KH duyệt plan trả phí (chi phí cloud do KH chịu)"}
+  F15-03: {status: In Progress, note: "Lint / typecheck / unit chạy được; phần E2E trên STG lùi vì STG xong muộn (F15-02)"}
+  F00-01: {status: Done, done_day: 5, note: "Đúng kế hoạch"}
+  F00-02: {status: Done, done_day: 4, note: "Phát hiện thêm 14 schema thiếu câu tiếng Nhật, đã sửa trong cùng issue"}
+  F00-03: {status: Done, done_day: 7}
+  F00-08: {status: Done, done_day: 6}
+  F00-10a: {status: In Review, note: "PR mở ngày 21/01, chờ review của BE-01"}
+  F00-11: {status: In Progress, note: "Chạy test DB function trên Supabase local trong CI mất nhiều thời gian hơn dự kiến (khoảng 60%)"}
+  F00-12: {status: Done, done_day: 4}
+  F09B-01: {status: Done, done_day: 8, note: "Xong muộn 1 ngày do làm cùng BE-01 với F00-01"}
+  F09B-02: {status: In Review, note: "Chờ checklist gỡ tạm dừng từ F02-08 đến 19/01, sau đó mới nhập giá trị khởi tạo"}
+  F09B-03: {status: Done, done_day: 9}
+  F01-10: {status: Done, done_day: 4, note: "KH chấp nhận idle 60 phút cho tablet hiện trường"}
+  F06-05: {status: Done, done_day: 4, note: "KH đồng ý người duyệt cấp 2 là một ROLE-SETTLEMENT khác"}
+  F15-12: {status: Done, done_day: 6, note: "RTO / RPO chỉ áp dụng sự cố trong region"}
+  F02-09: {status: Done, done_day: 6, note: "Giữ phương án ADR-006: 停止 → 失効 chỉ thủ công; thẩm tra lại không đạt → 失効"}
+  F02-08: {status: In Progress, note: "KH đã xác nhận checklist cho 仲卸 (19/01); nội dung thẩm tra lại cho 売買参加者 còn chờ"}
+  F09A-01: {status: Blocked, note: "Bên cung cấp hệ thống kế toán của KH chưa gửi file mẫu; workshop interface dời sang 04/02/2027"}
+  F08-06: {status: Blocked, note: "Hỏi cùng workshop interface kế toán, dời sang 04/02/2027"}
+  F09A-17: {status: Todo, note: "Chưa bắt đầu: xếp sau workshop 04/02 vì cùng nhóm câu hỏi về dữ liệu thanh toán; chuyển sang Sprint 2"}

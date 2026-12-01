@@ -1,0 +1,1035 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-002",
+ "contextFacts": [
+  {
+   "fact": "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới.",
+   "citation": "PREMISE.md AS-L5-04; task-breakdown.md §1"
+  },
+  {
+   "fact": "Task có 'Loại: Clarify' là việc BrSE làm rõ câu hỏi mở với khách hàng (soạn câu hỏi, họp, ghi Q&A List), không viết code. 'Loại: Doc' là viết tài liệu thiết kế.",
+   "citation": "task-breakdown.md §1"
+  }
+ ],
+ "issues": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#143",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/143",
+   "title": "F09A-10 · finalize_incentive_period (INC-04): chỉ sau 支払期限, tính lại lần cuối rồi khóa kỳ",
+   "body": "**Mã backlog:** `F09A-10` · **Epic:** #10\n**Loại:** BE · **So với prototype LAB-2:** As-built · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Trả canFinalize cho FE; chưa qua hạn → DEADLINE_NOT_PASSED\n\n## Spec tham chiếu\nINC-04, DT-06, I002 D-2\n\n## Phụ thuộc\n#137\n\n## Tiêu chí xong (riêng)\n- Test chốt đúng ngày hạn, sau hạn 1 ngày; kỳ đã 確定 không tính lại được\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:BE",
+    "proto:As-built",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#144",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/144",
+   "title": "F09A-11 · API INC-01 (phiên bản áp dụng từng tháng, trạng thái nhập thanh toán) và INC-03 (dòng 前期調整)",
+   "body": "**Mã backlog:** `F09A-11` · **Epic:** #10\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- INC-03 trả source_period và ghi chú cho từng dòng delta\n\n## Spec tham chiếu\nINC-01, INC-03\n\n## Phụ thuộc\n#138, #142\n\n## Tiêu chí xong (riêng)\n- Test API theo response mẫu của API Design\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#145",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/145",
+   "title": "F09A-12 · Màn I001 tính tiền thưởng: công thức, chọn kỳ, xem trước phiên bản áp dụng, chip dữ liệu thanh toán",
+   "body": "**Mã backlog:** `F09A-12` · **Epic:** #10\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-01\n\n## Việc cần làm\n- Không hiện số ngưỡng cứng; RULE-ADMIN chỉ xem\n\n## Spec tham chiếu\nI001, wireframe I001\n\n## Phụ thuộc\n#144\n\n## Tiêu chí xong (riêng)\n- Khớp wireframe I001\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#146",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/146",
+   "title": "F09A-13 · Màn I002 kết quả theo người tham gia: tính lại, 確定, xuất CSV",
+   "body": "**Mã backlog:** `F09A-13` · **Epic:** #10\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-01\n\n## Việc cần làm\n- Nút 確定 khóa khi chưa qua hạn; dòng 前期調整 tách nhóm, ghi kỳ nguồn\n\n## Spec tham chiếu\nI002, wireframe I001 (I002), INC-03, INC-04, INC-05\n\n## Phụ thuộc\n#143, #147\n\n## Tiêu chí xong (riêng)\n- Khớp wireframe; E2E tính → 確定\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#147",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/147",
+   "title": "F09A-14 · API INC-05 xuất CSV chi tiết tiền thưởng (UTF-8 BOM) có audit",
+   "body": "**Mã backlog:** `F09A-14` · **Epic:** #10\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Các cột như bảng kết quả I002; ghi audit incentive.export_csv\n\n## Spec tham chiếu\nINC-05, GAP-24\n\n## Tiêu chí xong (riêng)\n- Mở đúng tiếng Nhật trong Excel\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#148",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/148",
+   "title": "F09A-15 · Bộ dữ liệu vàng và test biên 完納奨励金",
+   "body": "**Mã backlog:** `F09A-15` · **Epic:** #10\n**Loại:** QA · **So với prototype LAB-2:** New · **Phụ trách (giả định):** QA-01\n\n## Việc cần làm\n- Hạn rơi Chủ nhật / ngày nghỉ; trả đúng ngày hạn; trễ 1 ngày; trả thiếu; 49.999 / 50.000; đổi biểu suất giữa 2 kỳ; 赤伝 âm; trả hàng; giao xong kỳ sau\n- Kết quả mong đợi tính tay bởi người, không sinh từ chính code\n\n## Spec tham chiếu\nBR-INC-01, Q&A No.3, Q&A No.4, DT-06\n\n## Phụ thuộc\n#137\n\n## Tiêu chí xong (riêng)\n- ≥ 40 ca test tự động chạy trong CI; bảng kết quả được BrSE đối chiếu với KH\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:QA",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#149",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/149",
+   "title": "F09A-16 · Test tích hợp đính chính × kỳ thưởng đã 確定 → 前期調整 ở kỳ sau",
+   "body": "**Mã backlog:** `F09A-16` · **Epic:** #10\n**Loại:** QA · **So với prototype LAB-2:** New · **Phụ trách (giả định):** QA-02\n\n## Việc cần làm\n- Đính chính tăng, giảm, hủy giao dịch thuộc kỳ đã 確定; 2 đính chính cho cùng kỳ\n\n## Spec tham chiếu\nFR-INC-03, DT-03, DT-06\n\n## Phụ thuộc\n#96, #138\n\n## Tiêu chí xong (riêng)\n- Kỳ cũ không đổi; tổng delta đúng bằng chênh lệch\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:QA",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#150",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/150",
+   "title": "F09A-17 · [Làm rõ] Đính chính giao dịch thuộc kỳ trước go-live có sinh 前期調整 không",
+   "body": "**Mã backlog:** `F09A-17` · **Epic:** #10\n**Loại:** Clarify · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BrSE-01\n\n## Việc cần làm\n- Phương án đang dùng: kỳ migrate chỉ là dữ liệu tham chiếu, chênh lệch xử lý thủ công ngoài hệ thống\n\n## Spec tham chiếu\nPREMISE LAB-5 S-03, F14-07, FR-INC-03\n\n## Tiêu chí xong (riêng)\n- Câu trả lời ghi vào Q&A List; nếu KH muốn tính tự động thì tạo change request\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.\n\n> Thuộc ràng buộc đặc thù 完納奨励金 — tách riêng, không gộp vào task lớn.",
+   "labels": [
+    "constraint:完納奨励金",
+    "layer:Clarify",
+    "proto:New",
+    "type:clarify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#151",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/151",
+   "title": "F09B-01 · Bảng rule_parameter_defs, rule_version_params và hàm rule_param / rule_param_version",
+   "body": "**Mã backlog:** `F09B-01` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-01\n\n## Việc cần làm\n- Đọc tham số theo ngày nghiệp vụ, trả cả số phiên bản để lưu vết\n\n## Spec tham chiếu\nADR-004, DD-02, GAP-13, Function spec › rule_param\n\n## Tiêu chí xong (riêng)\n- Test đọc đúng phiên bản quanh ngày hiệu lực; p95 < 5 ms\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#152",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/152",
+   "title": "F09B-02 · Danh mục tham số khởi tạo và kiểm kiểu / miền giá trị",
+   "body": "**Mã backlog:** `F09B-02` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- DELIVERY_MAX_SPLITS, CORR_LEVEL2_THRESHOLD_JPY, DISPUTE_SLA_BUSINESS_DAYS, PARTY_EXPIRY_NOTICE_DAYS, SERI_RESULT_ENTRY_DEADLINE_MIN, DELIVERY_DELAY_CRITICAL_HOURS, checklist gỡ tạm dừng\n- Biểu suất và 最低対象金額 vẫn là cột của rule_versions (ADR-004 phương án D), không đưa vào bảng tham số\n\n## Spec tham chiếu\nADR-004, PREMISE LAB-4 A-1\n\n## Phụ thuộc\n#151\n\n## Tiêu chí xong (riêng)\n- Phiên bản v1 nạp đủ giá trị theo Q&A LAB-1; giá trị sai miền bị từ chối\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#153",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/153",
+   "title": "F09B-03 · COM-01 /api/me trả tham số hiệu lực tại ngày nghiệp vụ đang mở",
+   "body": "**Mã backlog:** `F09B-03` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Cho màn của vai trò không có rule.view đọc giá trị + số phiên bản\n\n## Spec tham chiếu\nCOM-01, ADR-004\n\n## Phụ thuộc\n#151\n\n## Tiêu chí xong (riêng)\n- Test API theo response mẫu\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#154",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/154",
+   "title": "F09B-04 · save_rule_version_draft: copy đủ tham số từ phiên bản sẽ bị thay thế (RUL-02/04/05/09)",
+   "body": "**Mã backlog:** `F09B-04` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Ngày hiệu lực là ngày đầu tháng (AS-03); validate lại tham số khi gửi duyệt\n\n## Spec tham chiếu\nDT-07, RUL-02, RUL-04, RUL-05, RUL-09\n\n## Phụ thuộc\n#151\n\n## Tiêu chí xong (riêng)\n- Test nháp mới có đủ tham số; sửa nháp của người khác bị chặn\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#155",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/155",
+   "title": "F09B-05 · approve_rule_version trong DB: advisory lock, ≤ 4 lần / năm gồm bản rolled_back, SELF_APPROVAL",
+   "body": "**Mã backlog:** `F09B-05` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-01\n\n## Việc cần làm\n- Chuyển logic từ TypeScript vào DB để 2 lượt duyệt đồng thời không cùng vượt giới hạn\n\n## Spec tham chiếu\nDT-07, RUL-06, GAP-12, Q&A No.13\n\n## Phụ thuộc\n#154\n\n## Tiêu chí xong (riêng)\n- Test lần duyệt thứ 5 trong năm; 2 lượt duyệt đồng thời\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#156",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/156",
+   "title": "F09B-06 · RUL-07 / RUL-08 từ chối và rollback phiên bản: rà soát, test giới hạn năm",
+   "body": "**Mã backlog:** `F09B-06` · **Epic:** #11\n**Loại:** BE · **So với prototype LAB-2:** As-built · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Rollback vẫn tính vào giới hạn năm; bắt buộc lý do\n\n## Spec tham chiếu\nRUL-07, RUL-08\n\n## Tiêu chí xong (riêng)\n- Test DB function\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:As-built",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#157",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/157",
+   "title": "F09B-07 · Màn I003 danh sách phiên bản 業務規程",
+   "body": "**Mã backlog:** `F09B-07` · **Epic:** #11\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Hiển thị số lần đã dùng trong năm / 4\n\n## Spec tham chiếu\nI003, RUL-01\n\n## Tiêu chí xong (riêng)\n- E2E danh sách → chi tiết\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#158",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/158",
+   "title": "F09B-08 · Màn I004 soạn nháp: form tham số sinh từ rule_parameter_defs, so sánh với phiên bản bị thay thế",
+   "body": "**Mã backlog:** `F09B-08` · **Epic:** #11\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Thêm tham số mới không phải sửa màn; chênh lệch tô màu\n\n## Spec tham chiếu\nI004, wireframe I004, RUL-03\n\n## Phụ thuộc\n#154\n\n## Tiêu chí xong (riêng)\n- Khớp wireframe I004\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#159",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/159",
+   "title": "F09B-09 · Màn I005 duyệt / rollback phiên bản",
+   "body": "**Mã backlog:** `F09B-09` · **Epic:** #11\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Hiện cảnh báo khi đã dùng 3/4 lần trong năm\n\n## Spec tham chiếu\nI005, wireframe I004 (I005)\n\n## Phụ thuộc\n#155\n\n## Tiêu chí xong (riêng)\n- E2E duyệt bởi người khác người lập\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#160",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/160",
+   "title": "F09B-10 · Test phiên bản 業務規程: 5 lần duyệt / năm, duyệt đồng thời, hiệu lực giữa kỳ thưởng",
+   "body": "**Mã backlog:** `F09B-10` · **Epic:** #11\n**Loại:** QA · **So với prototype LAB-2:** New · **Phụ trách (giả định):** QA-02\n\n## Việc cần làm\n- Không hồi tố: phiên bản mới không đổi kết quả kỳ đã 確定\n\n## Spec tham chiếu\nDT-07, Q&A No.13\n\n## Tiêu chí xong (riêng)\n- Kết quả test ghi vào test report sprint\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:QA",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#161",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/161",
+   "title": "F10-01 · Thiết kế chi tiết 12 báo cáo theo mẫu hiện hành (cột, tham số, nguồn dữ liệu)",
+   "body": "**Mã backlog:** `F10-01` · **Epic:** #12\n**Loại:** Doc · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Mỗi báo cáo: tham số, cột, công thức, bảng nguồn, quyền xem; KH xác nhận trước khi code\n\n## Spec tham chiếu\nQ&A No.15, PREMISE LAB-5 AS-L5-02\n\n## Tiêu chí xong (riêng)\n- Tài liệu 12 báo cáo được BrSE gửi KH và có xác nhận\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:Doc",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#162",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/162",
+   "title": "F10-02 · Khung báo cáo: tham số, phân trang, xuất CSV, quyền theo từng báo cáo",
+   "body": "**Mã backlog:** `F10-02` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Đăng ký báo cáo bằng khai báo (query + cột); CSV ghi audit xuất dữ liệu\n\n## Spec tham chiếu\nRPT-01 (API), RPT-02 (API), J002\n\n## Phụ thuộc\n#161\n\n## Tiêu chí xong (riêng)\n- Thêm 1 báo cáo mới không sửa khung; test quyền\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#163",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/163",
+   "title": "F10-03 · Báo cáo RPT-01 và RPT-02 (query + định nghĩa cột)",
+   "body": "**Mã backlog:** `F10-03` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Đối chiếu tổng với bảng đối chiếu ngày H001\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#164",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/164",
+   "title": "F10-04 · Báo cáo RPT-03 và RPT-04",
+   "body": "**Mã backlog:** `F10-04` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Query + định nghĩa cột theo tài liệu F10-01\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#165",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/165",
+   "title": "F10-05 · Báo cáo RPT-05 và RPT-06",
+   "body": "**Mã backlog:** `F10-05` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Query + định nghĩa cột theo tài liệu F10-01\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#166",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/166",
+   "title": "F10-06 · Báo cáo RPT-07 và RPT-08",
+   "body": "**Mã backlog:** `F10-06` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Query + định nghĩa cột theo tài liệu F10-01\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#167",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/167",
+   "title": "F10-07 · Báo cáo RPT-09 và RPT-10",
+   "body": "**Mã backlog:** `F10-07` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-01\n\n## Việc cần làm\n- Query + định nghĩa cột theo tài liệu F10-01\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#168",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/168",
+   "title": "F10-08 · Báo cáo RPT-11 và RPT-12",
+   "body": "**Mã backlog:** `F10-08` · **Epic:** #12\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-01\n\n## Việc cần làm\n- Query + định nghĩa cột theo tài liệu F10-01\n\n## Spec tham chiếu\nQ&A No.15, F10-01\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- Test số liệu với dữ liệu giả có đáp án tính tay\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#169",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/169",
+   "title": "F10-09 · Xuất PDF cho RPT-01, RPT-05, RPT-07 (font tiếng Nhật, khổ A4)",
+   "body": "**Mã backlog:** `F10-09` · **Epic:** #12\n**Loại:** FE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** FE-01\n\n## Việc cần làm\n- Bố cục theo mẫu hiện hành; ngắt trang có lặp tiêu đề bảng\n\n## Spec tham chiếu\nQ&A No.15\n\n## Phụ thuộc\n#163, #165, #166\n\n## Tiêu chí xong (riêng)\n- So khớp bằng mắt với mẫu do KH xác nhận\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#170",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/170",
+   "title": "F10-10 · Màn J001 / J002 báo cáo (hoàn thiện màn rút gọn)",
+   "body": "**Mã backlog:** `F10-10` · **Epic:** #12\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Form tham số sinh từ khai báo báo cáo; nút CSV / PDF theo báo cáo\n\n## Spec tham chiếu\nJ001, J002\n\n## Phụ thuộc\n#162\n\n## Tiêu chí xong (riêng)\n- E2E 12 báo cáo mở được\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#171",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/171",
+   "title": "F11-01 · Outbox notification_deliveries cho email",
+   "body": "**Mã backlog:** `F11-01` · **Epic:** #13\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Ghi outbox cùng transaction với sự kiện nghiệp vụ\n\n## Spec tham chiếu\nGAP-04, ADR-008, Database Design › notification_deliveries\n\n## Tiêu chí xong (riêng)\n- Test rollback nghiệp vụ không để lại outbox\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#172",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/172",
+   "title": "F11-02 · JOB-05 worker gửi email, retry 3 lần (1 / 5 / 15 phút)",
+   "body": "**Mã backlog:** `F11-02` · **Epic:** #13\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-03\n\n## Việc cần làm\n- Hết retry → trạng thái failed, hiện ở K003\n\n## Spec tham chiếu\nJOB-05, ADR-008\n\n## Phụ thuộc\n#28, #171\n\n## Tiêu chí xong (riêng)\n- Test với dịch vụ email giả lập lỗi\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#173",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/173",
+   "title": "F11-03 · Nối sự kiện nghiệp vụ vào thông báo (hết hạn tư cách, SLA tranh chấp, lỗi xuất kế toán, lỗi job, bảo mật, giao chậm)",
+   "body": "**Mã backlog:** `F11-03` · **Epic:** #13\n**Loại:** BE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Người nhận theo vai trò; mức Critical gửi cả email\n\n## Spec tham chiếu\nQ&A No.17, BR-NOTIFY-01\n\n## Phụ thuộc\n#171\n\n## Tiêu chí xong (riêng)\n- Mỗi sự kiện có test sinh đúng thông báo\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#174",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/174",
+   "title": "F11-04 · Thiết kế K002 / K003 và cấu hình người nhận (FR-NOTIFY-03, để lại từ LAB-4)",
+   "body": "**Mã backlog:** `F11-04` · **Epic:** #13\n**Loại:** Doc · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BrSE-01\n\n## Việc cần làm\n- Wireframe + API cấu hình; phạm vi cấu hình: người nhận theo vai trò, bật / tắt email\n\n## Spec tham chiếu\nFR-NOTIFY-03, traceability LAB-4\n\n## Tiêu chí xong (riêng)\n- Wireframe K002, K003 và đặc tả API được review\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:Doc",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#175",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/175",
+   "title": "F11-05 · API cấu hình thông báo (chưa có trong API List LAB-4)",
+   "body": "**Mã backlog:** `F11-05` · **Epic:** #13\n**Loại:** BE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** BE-02\n\n## Việc cần làm\n- Đọc / lưu cấu hình theo loại sự kiện; audit thay đổi\n\n## Spec tham chiếu\nFR-NOTIFY-03, PREMISE LAB-5 S-04\n\n## Phụ thuộc\n#174\n\n## Tiêu chí xong (riêng)\n- Test quyền SYS-ADMIN\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:BE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#176",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/176",
+   "title": "F11-06 · Màn K001 thông báo (hoàn thiện màn rút gọn)",
+   "body": "**Mã backlog:** `F11-06` · **Epic:** #13\n**Loại:** FE · **So với prototype LAB-2:** Modify · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Lọc chưa đọc / mức độ; đánh dấu đã đọc hàng loạt\n\n## Spec tham chiếu\nK001, COM-04, COM-05\n\n## Tiêu chí xong (riêng)\n- E2E\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:Modify",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#177",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/177",
+   "title": "F11-07 · Màn K002 cấu hình thông báo",
+   "body": "**Mã backlog:** `F11-07` · **Epic:** #13\n**Loại:** FE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** FE-02\n\n## Việc cần làm\n- Theo wireframe của F11-04\n\n## Spec tham chiếu\nK002\n\n## Phụ thuộc\n#175\n\n## Tiêu chí xong (riêng)\n- E2E đổi cấu hình → thông báo gửi đúng người\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#178",
+   "url": "https://github.com/hanln-3390/sunlab-aidd-product-a-hanln/issues/178",
+   "title": "F11-08 · Màn K003 lịch sử gửi và hàng đợi lỗi (gửi lại)",
+   "body": "**Mã backlog:** `F11-08` · **Epic:** #13\n**Loại:** FE · **So với prototype LAB-2:** New · **Phụ trách (giả định):** FE-01\n\n## Việc cần làm\n- Lọc failed; gửi lại tay ghi audit\n\n## Spec tham chiếu\nK003\n\n## Phụ thuộc\n#172\n\n## Tiêu chí xong (riêng)\n- E2E\n\nĐịnh nghĩa xong chung: xem `task-breakdown.md` §1.",
+   "labels": [
+    "layer:FE",
+    "proto:New",
+    "type:task"
+   ],
+   "issueType": "task",
+   "project": "https://github.com/users/hanln-3390/projects/1",
+   "period": null,
+   "provenance": {
+    "retrievedVia": "gh",
+    "detailStatus": "full",
+    "fields": [
+     "body",
+     "labels",
+     "parent",
+     "status",
+     "title",
+     "url"
+    ],
+    "notes": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+epic:
+  key: E02
+  title: "F02 Người tham gia chợ (許可 / 承認)"
+  lab1: F02
+  specs: [B001–B005, PTY-01~05, DT-08, ADR-006, DD-03, GAP-10, GAP-11, GAP-27, Q&A No.12]
+  summary: "Hồ sơ 4 loại người tham gia, trạng thái tư cách rẽ nhánh theo căn cứ 登録 / 許可 / 承認, nhắc hết hạn, import gia hạn hằng năm."
+items:
+  - key: F02-01
+    title: "B001 danh sách người tham gia, lọc sắp hết hạn theo PARTY_EXPIRY_NOTICE_DAYS (gồm 卸売)"
+    layer: FE
+    proto: Modify
+    role: FE-02
+    sprint: S2
+    specs: [B001, PTY-01]
+    deps: [F09B-03]
+    scope:
+      - "PTY-01 đọc mốc ngày từ tham số 業務規程; hiển thị chip trạng thái và ngày hết hạn"
+    done:
+      - "E2E lọc sắp hết hạn khớp dữ liệu giả có 卸売"
+  - key: F02-02
+    title: "B002 đăng ký / sửa hồ sơ với khóa lạc quan (PTY-02, PTY-04)"
+    layer: FE
+    proto: Modify
+    role: FE-01
+    sprint: S2
+    specs: [B002, PTY-02, PTY-04, GAP-27]
+    deps: [F00-09]
+    scope:
+      - "Không đổi mã và loại sau khi tạo; basis do server tính; gửi updated_at khi lưu"
+    done:
+      - "Test 2 người sửa cùng hồ sơ: người sau nhận NOT_FOUND"
+  - key: F02-03
+    title: "B003 chi tiết người tham gia: lịch sử trạng thái kèm chứng cứ, allowedNext"
+    layer: FE
+    proto: Modify
+    role: FE-02
+    sprint: S3
+    specs: [B003, PTY-03]
+    scope:
+      - "Lịch sử từng lần đổi trạng thái có checklist và file; giao dịch gần nhất"
+    done:
+      - "Xem chi tiết ghi audit xem thông tin cá nhân (phối hợp F12-01)"
+  - key: F02-04
+    kind: story
+    title: "DT-08 đổi trạng thái tư cách rẽ nhánh theo căn cứ"
+    specs: [DT-08, ADR-006, DD-03, GAP-10, GAP-11]
+  - key: F02-04a
+    parent: F02-04
+    title: "DB function change_participant_status + participant_allowed_transitions"
+    layer: BE
+    proto: New
+    role: BE-01
+    sprint: S2
+    specs: [DT-08, Function spec › change_participant_status, ADR-006]
+    scope:
+      - "登録 gỡ tạm dừng trực tiếp; 許可 phải đủ checklist; 承認 phải qua reexamination"
+      - "Không vào active khi valid_to đã qua; ghi lịch sử cùng transaction"
+    done:
+      - "Test DB function cho mọi cặp (trạng thái, căn cứ) hợp lệ và không hợp lệ"
+  - key: F02-04b
+    parent: F02-04
+    title: "Checklist gỡ tạm dừng lấy từ 業務規程, lưu nguyên văn checked_conditions"
+    layer: BE
+    proto: New
+    role: BE-01
+    sprint: S3
+    specs: [DT-08, ADR-004, Q-L4-02]
+    deps: [F09B-01, F02-04a]
+    scope:
+      - "Lưu checklist của phiên bản quy định tại thời điểm thao tác, kèm rule_version_id"
+    done:
+      - "Đổi phiên bản checklist không làm sai lịch sử cũ"
+  - key: F02-04c
+    parent: F02-04
+    title: "API PTY-05 đổi trạng thái kèm attachment_ids"
+    layer: BE
+    proto: Modify
+    role: BE-02
+    sprint: S3
+    specs: [PTY-05, ADR-010]
+    deps: [F02-04a, F13-01b]
+    scope:
+      - "Gắn file chứng cứ đã upload vào dòng lịch sử; map lỗi DB sang câu tiếng Nhật"
+    done:
+      - "Test API cho 3 căn cứ"
+  - key: F02-04d
+    parent: F02-04
+    title: "Màn B004 đổi trạng thái tư cách"
+    layer: FE
+    proto: Modify
+    role: FE-01
+    sprint: S3
+    specs: [B004, wireframe B004]
+    deps: [F02-04c]
+    scope:
+      - "Chỉ hiện chuyển trạng thái trong allowedNext; checklist bắt buộc với 許可"
+    done:
+      - "Khớp wireframe B004; E2E cho 3 căn cứ"
+  - key: F02-04e
+    parent: F02-04
+    title: "Test ma trận chuyển trạng thái × căn cứ × valid_to"
+    layer: QA
+    proto: New
+    role: QA-01
+    sprint: S3
+    specs: [DT-08, FIG-010]
+    scope:
+      - "Gồm trường hợp hết hạn khi đang tạm dừng và thẩm tra lại không đạt (Q-L4-07)"
+    done:
+      - "Bảng test có kết quả cho từng ô"
+  - key: F02-05
+    title: "B005 danh sách sắp hết hạn (hoàn thiện màn rút gọn)"
+    layer: FE
+    proto: Modify
+    role: FE-02
+    sprint: S3
+    specs: [B005, PTY-01]
+    scope:
+      - "Nhóm theo mốc 60 / 30 ngày, xuất CSV có audit"
+    done:
+      - "E2E khớp kết quả JOB-01"
+  - key: F02-06
+    title: "JOB-01 nhắc hết hạn 60/30 ngày và tự chuyển suspended khi quá valid_to"
+    layer: BE
+    proto: New
+    role: BE-02
+    sprint: S3
+    specs: [JOB-01, ADR-006, GAP-10]
+    deps: [F00-06, F02-04a]
+    scope:
+      - "Áp dụng mọi loại kể cả 卸売; gọi change_participant_status với người thực hiện là hệ thống"
+    done:
+      - "Test giả lập ngày chạy; không gửi trùng thông báo cùng mốc"
+  - key: F02-07
+    kind: story
+    title: "Import CSV gia hạn tư cách hằng năm (Q&A No.12 – chưa có ở LAB-4)"
+    specs: [Q&A No.12, PREMISE LAB-5 S-01]
+  - key: F02-07a
+    parent: F02-07
+    title: "API PTY-06 import CSV gia hạn: kiểm tra, xem trước, áp dụng, audit"
+    layer: BE
+    proto: New
+    role: BE-03
+    sprint: S3
+    specs: [Q&A No.12, PREMISE LAB-5 S-01]
+    deps: [F02-04a]
+    scope:
+      - "Tái dùng khung import của migration (F14-02); lỗi từng dòng không chặn dòng hợp lệ"
+      - "Gia hạn đi qua change_participant_status để giữ quy tắc theo căn cứ"
+    done:
+      - "Test file 420 dòng có 5% dòng lỗi"
+  - key: F02-07b
+    parent: F02-07
+    title: "UI import CSV gia hạn trên B001 (upload, xem trước, kết quả)"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S3
+    specs: [B001, PREMISE LAB-5 S-01]
+    deps: [F02-07a]
+    scope:
+      - "Xem trước thay đổi trước khi áp dụng; tải file lỗi"
+    done:
+      - "E2E import file mẫu"
+  - key: F02-08
+    title: "[Làm rõ] Q-L4-02 điều kiện gỡ tạm dừng cho 仲卸 (許可) và nội dung thẩm tra lại cho 売買参加者 (承認)"
+    layer: Clarify
+    proto: New
+    role: BrSE-01
+    sprint: S1
+    specs: [Q-L4-02, ADR-006]
+    scope:
+      - "Gửi KH checklist của prototype làm bản nháp để xác nhận"
+    done:
+      - "Checklist chốt nhập làm giá trị khởi tạo của tham số (F09B-02)"
+  - key: F02-09
+    title: "[Làm rõ] Q-L4-07 chuyển 停止 → 失効 và kết quả thẩm tra lại không đạt"
+    layer: Clarify
+    proto: New
+    role: BrSE-01
+    sprint: S1
+    specs: [Q-L4-07, ADR-006, FIG-010]
+    scope:
+      - "Xác nhận: chỉ thủ công hay tự động sau N ngày; không đạt thì 失効 hay quay về 停止"
+    done:
+      - "Câu trả lời ghi vào Q&A List; F02-04a cập nhật nếu khác phương án đang dùng"

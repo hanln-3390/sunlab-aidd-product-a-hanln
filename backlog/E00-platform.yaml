@@ -1,0 +1,222 @@
+# Backlog LAB-5 · Product A — nguồn duy nhất để sinh issue GitHub (scripts/push-backlog-to-github.py)
+# Quy ước: key = mã ổn định trước khi có số issue. parent = key của issue cha (sub-issue). kind: story = issue cha có sub-issue.
+# layer: BE | FE | QA | Infra | Doc | Clarify · proto: As-built | Modify | New (so với prototype LAB-2) · sprint: S1..S9 | SIT | UAT
+epic:
+  key: E00
+  title: "F00 Nền tảng chung"
+  lab1: F00
+  specs: [Common Conventions (API Design), Common_Spec CS-01~23, ADR-003, ADR-007, ADR-008, GAP-02, GAP-07, GAP-26]
+  summary: "Khung API, mã lỗi, offline cho màn hiện trường, khung job/worker, lịch ngày nghiệp vụ, UI dùng chung và khung kiểm thử. Các epic nghiệp vụ dùng lại phần này."
+items:
+  - key: F00-01
+    title: "Chuẩn hóa khung route api() / callRpc / fromDbError theo Common Conventions"
+    layer: BE
+    proto: Modify
+    role: BE-01
+    sprint: S1
+    specs: [API Design › Common Conventions, Function spec › api / callRpc / fromDbError, Common_Message_List]
+    scope:
+      - "Map toàn bộ mã lỗi nghiệp vụ trả từ DB function (P0001) sang HTTP status theo bảng mã → HTTP"
+      - "Chèn request id và ngữ cảnh người dùng vào log; chừa hook kiểm AAL2 cho F01-02b"
+    done:
+      - "Unit test phủ 100% mã lỗi trong error-codes; mã lạ trả 500 DB_ERROR có log"
+  - key: F00-02
+    title: "Câu lỗi tiếng Nhật cho mọi ràng buộc zod và kiểm ngày có thật (GAP-26)"
+    layer: BE
+    proto: Modify
+    role: BE-02
+    sprint: S1
+    specs: [GAP-26, API Design › Common Conventions]
+    scope:
+      - "Rà mọi schema zod: .max() / .int() / enum đều có câu tiếng Nhật"
+      - "Ngày nhập kiểm là ngày có thật (2026-02-30 → 422 VALIDATION, không còn 500 DB_ERROR)"
+    done:
+      - "Test snapshot câu lỗi cho từng schema; không còn câu tiếng Anh mặc định của zod v4"
+  - key: F00-03
+    title: "Module thông báo dùng chung FE/BE sinh từ Common_Message_List"
+    layer: FE
+    proto: New
+    role: FE-01
+    sprint: S1
+    specs: [Common_Message_List, Screen Spec › Common_Spec]
+    scope:
+      - "Sinh file message (mã → câu tiếng Nhật, tham số {x}) từ danh sách chung, dùng ở cả toast FE và response BE"
+    done:
+      - "Không còn câu thông báo viết cứng trong component; script sinh chạy trong CI"
+  - key: F00-04
+    title: "Helper idempotency client_request_id và kiểm business_date lúc thao tác"
+    layer: BE
+    proto: New
+    role: BE-01
+    sprint: S2
+    specs: [ADR-007, GAP-07, GAP-08]
+    scope:
+      - "Hàm dùng chung cho LOT-02/06, DEL-03/04, TRD-09: request trùng client_request_id trả lại kết quả cũ"
+      - "business_date của thao tác khác ngày đang mở → DAY_CLOSED (競合)"
+    done:
+      - "Test gửi lại cùng request 3 lần chỉ ghi 1 lần; test lệch ngày nghiệp vụ"
+  - key: F00-05
+    kind: story
+    title: "Khung offline PWA cho màn hiện trường (C001, C004, G002/G003)"
+    specs: [ADR-007, GAP-07, DD-04]
+    scope:
+      - "Tablet Android 10 inch, offline tối đa 15 phút cho nhập lot, thẩm định, giao hàng; xác nhận giao dịch luôn online"
+  - key: F00-05a
+    parent: F00-05
+    title: "Service worker + manifest PWA, cache khung màn hiện trường"
+    layer: FE
+    proto: New
+    role: FE-01
+    sprint: S2
+    specs: [ADR-007]
+    scope:
+      - "Cache app shell và master cần cho C001/C004/G002; cập nhật phiên bản khi deploy"
+    done:
+      - "Mở lại màn hiện trường khi tắt mạng; bản deploy mới được nhận sau khi có mạng"
+  - key: F00-05b
+    parent: F00-05
+    title: "Outbox IndexedDB tách theo người dùng, gửi lại khi có mạng, giới hạn 15 phút"
+    layer: FE
+    proto: New
+    role: FE-01
+    sprint: S2
+    specs: [ADR-007, GAP-23]
+    scope:
+      - "Mỗi thao tác offline lưu kèm client_request_id, business_date, user id; gửi lại theo thứ tự"
+      - "Quá 15 phút offline: chặn nhập mới, báo người dùng"
+    done:
+      - "Đổi người dùng không gửi nhầm dữ liệu của người khác; test đơn vị cho hàng đợi"
+  - key: F00-05c
+    parent: F00-05
+    title: "Xử lý kết quả gửi lại: trùng, 競合, DAY_CLOSED"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S2
+    specs: [ADR-007, GAP-07]
+    deps: [F00-04]
+    scope:
+      - "Phân loại kết quả từng thao tác, giữ thao tác lỗi để người dùng xử lý trên C006"
+    done:
+      - "Mỗi loại kết quả có trạng thái và câu tiếng Nhật riêng"
+  - key: F00-05d
+    parent: F00-05
+    title: "Kiểm thử offline trên tablet thật (tắt mạng, đổi người dùng, quá 15 phút)"
+    layer: QA
+    proto: New
+    role: QA-01
+    sprint: S3
+    specs: [ADR-007, NFR › Availability]
+    scope:
+      - "Kịch bản trên tablet chống nước 10 inch và máy in nhãn; ghi lại thiết bị, phiên bản trình duyệt"
+    done:
+      - "Báo cáo test có bằng chứng ảnh chụp; lỗi mở thành bug"
+  - key: F00-06
+    title: "Khung job pg_cron và ghi audit chạy job (JOB-01~04)"
+    layer: BE
+    proto: New
+    role: BE-02
+    sprint: S2
+    specs: [ADR-008, GAP-02, Architecture › Job]
+    scope:
+      - "Đăng ký lịch theo giờ JST, ghi audit entity_type = job (thời điểm, số bản ghi, kết quả)"
+      - "Job lỗi sinh thông báo cho SYS-ADMIN"
+    done:
+      - "Có job mẫu chạy trên DEV; lịch sử job xem được ở L003"
+  - key: F00-07
+    title: "Khung worker ngoài Vercel cho JOB-05~09 (hàng đợi, retry, log)"
+    layer: BE
+    proto: New
+    role: BE-03
+    sprint: S2
+    specs: [ADR-008]
+    scope:
+      - "Vòng lặp lấy việc pending, retry 1 / 5 / 15 phút, ghi trạng thái và lỗi gần nhất"
+      - "Endpoint health cho giám sát"
+    done:
+      - "Test retry với lỗi giả lập; tắt worker giữa chừng không mất việc"
+  - key: F00-08
+    title: "Lịch ngày nghiệp vụ dùng chung: market_holidays và hàm ngày làm việc"
+    layer: BE
+    proto: Modify
+    role: BE-02
+    sprint: S1
+    specs: [Database Design › market_holidays, Q&A No.4, Q&A No.16]
+    scope:
+      - "Hàm ngày làm việc trước / sau, đếm số ngày nghiệp vụ giữa 2 ngày (bỏ Chủ nhật và ngày nghỉ chợ)"
+      - "Dùng cho 支払期限 (F09A-02) và SLA tranh chấp (F08-04a)"
+    done:
+      - "Test bảng giá trị gồm ngày nghỉ liên tiếp và cuối năm"
+  - key: F00-09
+    title: "Khóa lạc quan theo updated_at dùng chung (CS-11)"
+    layer: BE
+    proto: New
+    role: BE-03
+    sprint: S2
+    specs: [Common_Spec CS-11, GAP-27]
+    scope:
+      - "Request ghi gửi updated_at đã đọc; khác → NOT_FOUND với câu tiếng Nhật chung"
+    done:
+      - "Test 2 phiên sửa cùng bản ghi: bản sau bị từ chối"
+  - key: F00-10
+    kind: story
+    title: "UI nền dùng chung theo Common_Spec"
+    specs: [Common_Spec CS-01~23]
+  - key: F00-10a
+    parent: F00-10
+    title: "Component dùng chung: bảng, chip trạng thái, alert, định dạng tiền và ngày giờ JST"
+    layer: FE
+    proto: Modify
+    role: FE-01
+    sprint: S1
+    specs: [Common_Spec CS-01~22, CS-18]
+    scope:
+      - "Tiền là số nguyên JPY, âm có dấu −; ngày giờ hiển thị JST"
+    done:
+      - "Storybook / trang mẫu cho từng component; màn cũ dùng lại component mới"
+  - key: F00-10b
+    parent: F00-10
+    title: "Layout tablet 10 inch cho màn hiện trường (vùng chạm lớn, dùng khi đeo găng)"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S2
+    specs: [DD-04, Common_Spec]
+    scope:
+      - "Breakpoint tablet, nút tối thiểu 48px, bàn phím số cho ô số lượng"
+    done:
+      - "Chụp màn hình C001/C004/G002 trên tablet đúng wireframe LAB-4"
+  - key: F00-10c
+    parent: F00-10
+    title: "Accessibility theo CS-23 / NFR 06_Accessibility"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S9
+    specs: [CS-23, NFR › 06_Accessibility]
+    scope:
+      - "Tương phản, focus, label cho ô nhập, thao tác bằng bàn phím trên màn PC"
+    done:
+      - "Kiểm bằng công cụ tự động + kiểm tay 10 hạng mục của sheet 06_Accessibility"
+  - key: F00-11
+    title: "Khung kiểm thử: test DB function, E2E Playwright, chạy trong CI"
+    layer: QA
+    proto: Modify
+    role: QA-01
+    sprint: S1
+    specs: [ADR-003, NFR › Maintainability]
+    scope:
+      - "Chạy DB function trên Supabase local trong test; mẫu test cho 1 function và 1 luồng E2E"
+    done:
+      - "CI chạy được cả 2 loại test; hướng dẫn viết test trong README dev"
+  - key: F00-12
+    title: "Script dữ liệu giả cho DEV/STG (4 loại người tham gia, lot, giao dịch 3 tháng)"
+    layer: BE
+    proto: Modify
+    role: BE-03
+    sprint: S1
+    specs: [Database Design]
+    scope:
+      - "Dữ liệu sinh ngẫu nhiên có seed cố định; không dùng dữ liệu thật"
+    done:
+      - "Reset DEV trong 1 lệnh; đủ dữ liệu để demo mọi màn của sprint"

@@ -1,0 +1,391 @@
+epics:
+  - epic:
+      key: E09A
+      title: "F09a 完納奨励金 — tiền thưởng thanh toán đủ và đúng hạn (ràng buộc đặc thù)"
+      lab1: F09
+      constraint: true
+      specs: [I001, I002, INC-01~05, DT-06, JOB-07, BR-INC-01, FR-INC-01, FR-INC-03, Q&A No.3, Q&A No.4, DD-07, ADR-004, GAP-05]
+      summary: "Mỗi biến của công thức là 1 issue riêng: hạn thanh toán, trạng thái thanh toán, số tiền đủ điều kiện, biểu suất / ngưỡng theo phiên bản 業務規程, phép tính, điều chỉnh kỳ trước, dữ liệu thanh toán từ kế toán. Không gộp thành 1 task 'engine tiền thưởng' như LAB-1."
+    items:
+      - key: F09A-01
+        title: "[Làm rõ] Q-L4-03 định dạng file thanh toán từ kế toán và định nghĩa 完納 (trả đủ số tiền)"
+        layer: Clarify
+        proto: New
+        role: BrSE-01
+        sprint: S1
+        constraint: true
+        specs: [Q-L4-03, AS-06, PREMISE LAB-5 AS-L5-01]
+        scope:
+          - "Workshop interface kế toán: mã ký tự, cột, 1 dòng / lần chuyển khoản hay / người mua / kỳ, giờ có file"
+          - "Xác nhận file có số tiền phải trả của kỳ để kiểm trả đủ; trả thiếu thì không thưởng"
+        done:
+          - "Biên bản workshop + file mẫu giả lập được KH xác nhận; F09A-09a có đặc tả định dạng"
+      - key: F09A-02
+        title: "payment_deadline: ngày 10 tháng sau, lùi qua Chủ nhật / ngày nghỉ chợ"
+        layer: BE
+        proto: As-built
+        role: BE-01
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 2, Function spec, Q&A No.4, DD-07]
+        deps: [F00-08]
+        scope:
+          - "Ngày 10 cố định (DD-07), không đọc payment_due_day; dùng lịch ngày nghiệp vụ chung"
+          - "Đổi ngày nghỉ chợ sau khi kỳ đã tính: kỳ chưa 確定 tính lại theo lịch mới"
+        done:
+          - "Test bảng giá trị 24 tháng, gồm ngày 10 là Chủ nhật, ngày nghỉ liên tiếp, tháng 12 → tháng 1"
+      - key: F09A-03
+        title: "payment_state_of: on_time / late / awaiting / unpaid, thêm điều kiện trả đủ (完納)"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 3, PREMISE LAB-5 AS-L5-01, Q-L4-03]
+        deps: [F09A-01]
+        scope:
+          - "Prototype chỉ so ngày trả với hạn; bổ sung: on_time chỉ khi ngày trả đủ (lũy kế ≥ số phải trả) ≤ hạn"
+          - "awaiting khi chưa tới hạn và chưa trả đủ; số tiền thưởng của awaiting là số dự kiến"
+        done:
+          - "Test 8 tổ hợp (trả đủ / thiếu × trước / đúng / sau hạn × chưa có dữ liệu)"
+      - key: F09A-04
+        title: "_period_eligible: tính theo ngày hoàn tất giao hàng, gồm 赤伝 / 黒伝, trừ trả hàng"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 3, Q&A No.3, Q&A No.4, PREMISE LAB-5 S-02]
+        deps: [F07-01b, F07-02a]
+        scope:
+          - "Đổi căn cứ từ origin_business_date của giao dịch sang delivery_completed_on (Q&A No.3 phương án B)"
+          - "Giữ: giá trước thuế, cộng 赤伝 âm / 黒伝, trừ ngoại lệ loại return, bỏ 卸売業者"
+        done:
+          - "Test giao dịch xác nhận tháng 1, giao xong tháng 2 → vào kỳ tháng 2; trả hàng sau khi hoàn tất"
+      - key: F09A-05
+        title: "Chọn phiên bản 業務規程 hiệu lực đầu kỳ: biểu suất 3 loại người mua và 最低対象金額"
+        layer: BE
+        proto: As-built
+        role: BE-02
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 2, ADR-004 (phương án D: biểu suất giữ là cột của rule_versions), Q&A No.4]
+        scope:
+          - "Phiên bản approved có effective_from ≤ ngày đầu kỳ, lớn nhất, bỏ rolled_back; rate_for_type theo loại người mua"
+          - "仲卸 (許可), 売買参加者 (承認), 買出人 (登録); 卸売業者 không tính"
+        done:
+          - "Test kỳ có phiên bản đổi biểu suất từ ngày 1 tháng sau, phiên bản bị rollback; không có phiên bản → NO_RULE"
+      - key: F09A-06
+        title: "calc_incentive_amount: phép nguyên floor(số tiền × rate_bp × 110 / 1.000.000), dưới ngưỡng → 0"
+        layer: BE
+        proto: As-built
+        role: BE-01
+        sprint: S7
+        constraint: true
+        specs: [BR-INC-01, DT-06 công thức, DD-07]
+        scope:
+          - "Không dùng số thực; trạng thái khác on_time → 0; số âm (sau đính chính) xử lý thống nhất"
+        done:
+          - "Test bảng giá trị: ví dụ trong Detail Design, ngưỡng đúng bằng / dưới 1 yên, số lớn 10^10"
+      - key: F09A-07
+        title: "calculate_incentives: khóa dòng kỳ, xóa và ghi lại dòng base, lỗi NO_RULE / PERIOD_FINALIZED, audit"
+        layer: BE
+        proto: As-built
+        role: BE-01
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 1, 3, 5, INC-02]
+        deps: [F09A-03, F09A-04, F09A-05]
+        scope:
+          - "2 lượt tính cùng kỳ chạy tuần tự; lỗi giữa chừng giữ nguyên kết quả lần trước"
+        done:
+          - "Test tính lại nhiều lần cho cùng kết quả; test 2 lượt đồng thời"
+      - key: F09A-08
+        title: "Dòng 前期調整 cho kỳ đã 確定, chỉ lặp các kỳ tính trên hệ thống (bỏ kỳ migrate)"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S7
+        constraint: true
+        specs: [DT-06 bước 4, FR-INC-03, PREMISE LAB-5 S-03]
+        deps: [F09A-07]
+        scope:
+          - "Tính lại kỳ cũ bằng phiên bản và hạn của chính kỳ đó; chênh lệch ghi delta ở kỳ đang tính, kỳ cũ giữ nguyên"
+          - "Kỳ nạp từ migration (source = migrated) không tính lại để tránh NO_RULE và lệch số lịch sử"
+        done:
+          - "Test đính chính 2 lần cho cùng kỳ cũ; test có 36 kỳ migrate không sinh delta"
+      - key: F09A-09
+        kind: story
+        title: "JOB-07 nhập dữ liệu thanh toán từ hệ thống kế toán"
+        constraint: true
+        specs: [JOB-07, GAP-05, AS-06, ADR-008, Q-L4-03]
+      - key: F09A-09a
+        parent: F09A-09
+        title: "Parser và kiểm tra file thanh toán theo định dạng chốt ở workshop"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S7
+        constraint: true
+        specs: [JOB-07, Q-L4-03, F09A-01]
+        deps: [F09A-01]
+        scope:
+          - "Kiểm mã ký tự, cột bắt buộc, người mua không tồn tại, kỳ sai định dạng; lỗi theo dòng"
+        done:
+          - "Test với file mẫu giả lập đúng / sai định dạng"
+      - key: F09A-09b
+        parent: F09A-09
+        title: "Gom nhiều lần thanh toán thành 1 dòng payments / người mua / kỳ và tính ngày trả đủ"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S7
+        constraint: true
+        specs: [Database Design › payments (UNIQUE participant_id, period), PREMISE LAB-5 AS-L5-01]
+        deps: [F09A-09a]
+        scope:
+          - "Ngày trả đủ = ngày lũy kế số đã trả đạt số phải trả; chưa đạt → paid_on rỗng"
+          - "Nhập lại cùng file không làm đổi kết quả (idempotent theo import_batch)"
+        done:
+          - "Test trả 1 lần, trả 3 lần, trả thiếu, nhập lại file"
+      - key: F09A-09c
+        parent: F09A-09
+        title: "Lịch chạy JOB-07 trên worker, import_batch, audit và trạng thái lỗi cho I001"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S7
+        constraint: true
+        specs: [JOB-07, I001 B-4, ADR-008]
+        deps: [F00-07, F09A-09b]
+        scope:
+          - "Lần nhập lỗi → chip đỏ ở I001 và thông báo SETTLEMENT; vẫn cho tính nhưng cảnh báo"
+        done:
+          - "Test lỗi file, file trễ giờ, chạy lại"
+      - key: F09A-10
+        title: "finalize_incentive_period (INC-04): chỉ sau 支払期限, tính lại lần cuối rồi khóa kỳ"
+        layer: BE
+        proto: As-built
+        role: BE-02
+        sprint: S7
+        constraint: true
+        specs: [INC-04, DT-06, I002 D-2]
+        deps: [F09A-07]
+        scope:
+          - "Trả canFinalize cho FE; chưa qua hạn → DEADLINE_NOT_PASSED"
+        done:
+          - "Test chốt đúng ngày hạn, sau hạn 1 ngày; kỳ đã 確定 không tính lại được"
+      - key: F09A-11
+        title: "API INC-01 (phiên bản áp dụng từng tháng, trạng thái nhập thanh toán) và INC-03 (dòng 前期調整)"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S7
+        constraint: true
+        specs: [INC-01, INC-03]
+        deps: [F09A-08, F09A-09c]
+        scope:
+          - "INC-03 trả source_period và ghi chú cho từng dòng delta"
+        done:
+          - "Test API theo response mẫu của API Design"
+      - key: F09A-12
+        title: "Màn I001 tính tiền thưởng: công thức, chọn kỳ, xem trước phiên bản áp dụng, chip dữ liệu thanh toán"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S7
+        constraint: true
+        specs: [I001, wireframe I001]
+        deps: [F09A-11]
+        scope:
+          - "Không hiện số ngưỡng cứng; RULE-ADMIN chỉ xem"
+        done:
+          - "Khớp wireframe I001"
+      - key: F09A-13
+        title: "Màn I002 kết quả theo người tham gia: tính lại, 確定, xuất CSV"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S7
+        constraint: true
+        specs: [I002, wireframe I001 (I002), INC-03, INC-04, INC-05]
+        deps: [F09A-10, F09A-14]
+        scope:
+          - "Nút 確定 khóa khi chưa qua hạn; dòng 前期調整 tách nhóm, ghi kỳ nguồn"
+        done:
+          - "Khớp wireframe; E2E tính → 確定"
+      - key: F09A-14
+        title: "API INC-05 xuất CSV chi tiết tiền thưởng (UTF-8 BOM) có audit"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S7
+        constraint: true
+        specs: [INC-05, GAP-24]
+        scope:
+          - "Các cột như bảng kết quả I002; ghi audit incentive.export_csv"
+        done:
+          - "Mở đúng tiếng Nhật trong Excel"
+      - key: F09A-15
+        title: "Bộ dữ liệu vàng và test biên 完納奨励金"
+        layer: QA
+        proto: New
+        role: QA-01
+        sprint: S7
+        constraint: true
+        specs: [BR-INC-01, Q&A No.3, Q&A No.4, DT-06]
+        deps: [F09A-07]
+        scope:
+          - "Hạn rơi Chủ nhật / ngày nghỉ; trả đúng ngày hạn; trễ 1 ngày; trả thiếu; 49.999 / 50.000; đổi biểu suất giữa 2 kỳ; 赤伝 âm; trả hàng; giao xong kỳ sau"
+          - "Kết quả mong đợi tính tay bởi người, không sinh từ chính code"
+        done:
+          - "≥ 40 ca test tự động chạy trong CI; bảng kết quả được BrSE đối chiếu với KH"
+      - key: F09A-16
+        title: "Test tích hợp đính chính × kỳ thưởng đã 確定 → 前期調整 ở kỳ sau"
+        layer: QA
+        proto: New
+        role: QA-02
+        sprint: S7
+        constraint: true
+        specs: [FR-INC-03, DT-03, DT-06]
+        deps: [F06-03b, F09A-08]
+        scope:
+          - "Đính chính tăng, giảm, hủy giao dịch thuộc kỳ đã 確定; 2 đính chính cho cùng kỳ"
+        done:
+          - "Kỳ cũ không đổi; tổng delta đúng bằng chênh lệch"
+      - key: F09A-17
+        title: "[Làm rõ] Đính chính giao dịch thuộc kỳ trước go-live có sinh 前期調整 không"
+        layer: Clarify
+        proto: New
+        role: BrSE-01
+        sprint: S1
+        constraint: true
+        specs: [PREMISE LAB-5 S-03, F14-07, FR-INC-03]
+        scope:
+          - "Phương án đang dùng: kỳ migrate chỉ là dữ liệu tham chiếu, chênh lệch xử lý thủ công ngoài hệ thống"
+        done:
+          - "Câu trả lời ghi vào Q&A List; nếu KH muốn tính tự động thì tạo change request"
+  - epic:
+      key: E09B
+      title: "F09b Phiên bản 業務規程 và tham số vận hành"
+      lab1: F09
+      specs: [I003, I004, I005, RUL-01~09, DT-07, ADR-004, DD-02, GAP-12, GAP-13, PREMISE LAB-4 A-1]
+      summary: "Bộ tham số vận hành có phiên bản và ngày hiệu lực (A-1 của LAB-4, chưa estimate ở LAB-1), soạn / duyệt / rollback phiên bản."
+    items:
+      - key: F09B-01
+        title: "Bảng rule_parameter_defs, rule_version_params và hàm rule_param / rule_param_version"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S1
+        specs: [ADR-004, DD-02, GAP-13, Function spec › rule_param]
+        scope:
+          - "Đọc tham số theo ngày nghiệp vụ, trả cả số phiên bản để lưu vết"
+        done:
+          - "Test đọc đúng phiên bản quanh ngày hiệu lực; p95 < 5 ms"
+      - key: F09B-02
+        title: "Danh mục tham số khởi tạo và kiểm kiểu / miền giá trị"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S1
+        specs: [ADR-004, PREMISE LAB-4 A-1]
+        deps: [F09B-01]
+        scope:
+          - "DELIVERY_MAX_SPLITS, CORR_LEVEL2_THRESHOLD_JPY, DISPUTE_SLA_BUSINESS_DAYS, PARTY_EXPIRY_NOTICE_DAYS, SERI_RESULT_ENTRY_DEADLINE_MIN, DELIVERY_DELAY_CRITICAL_HOURS, checklist gỡ tạm dừng"
+          - "Biểu suất và 最低対象金額 vẫn là cột của rule_versions (ADR-004 phương án D), không đưa vào bảng tham số"
+        done:
+          - "Phiên bản v1 nạp đủ giá trị theo Q&A LAB-1; giá trị sai miền bị từ chối"
+      - key: F09B-03
+        title: "COM-01 /api/me trả tham số hiệu lực tại ngày nghiệp vụ đang mở"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S1
+        specs: [COM-01, ADR-004]
+        deps: [F09B-01]
+        scope:
+          - "Cho màn của vai trò không có rule.view đọc giá trị + số phiên bản"
+        done:
+          - "Test API theo response mẫu"
+      - key: F09B-04
+        title: "save_rule_version_draft: copy đủ tham số từ phiên bản sẽ bị thay thế (RUL-02/04/05/09)"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S7
+        specs: [DT-07, RUL-02, RUL-04, RUL-05, RUL-09]
+        deps: [F09B-01]
+        scope:
+          - "Ngày hiệu lực là ngày đầu tháng (AS-03); validate lại tham số khi gửi duyệt"
+        done:
+          - "Test nháp mới có đủ tham số; sửa nháp của người khác bị chặn"
+      - key: F09B-05
+        title: "approve_rule_version trong DB: advisory lock, ≤ 4 lần / năm gồm bản rolled_back, SELF_APPROVAL"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S7
+        specs: [DT-07, RUL-06, GAP-12, Q&A No.13]
+        deps: [F09B-04]
+        scope:
+          - "Chuyển logic từ TypeScript vào DB để 2 lượt duyệt đồng thời không cùng vượt giới hạn"
+        done:
+          - "Test lần duyệt thứ 5 trong năm; 2 lượt duyệt đồng thời"
+      - key: F09B-06
+        title: "RUL-07 / RUL-08 từ chối và rollback phiên bản: rà soát, test giới hạn năm"
+        layer: BE
+        proto: As-built
+        role: BE-03
+        sprint: S7
+        specs: [RUL-07, RUL-08]
+        scope:
+          - "Rollback vẫn tính vào giới hạn năm; bắt buộc lý do"
+        done:
+          - "Test DB function"
+      - key: F09B-07
+        title: "Màn I003 danh sách phiên bản 業務規程"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S7
+        specs: [I003, RUL-01]
+        scope:
+          - "Hiển thị số lần đã dùng trong năm / 4"
+        done:
+          - "E2E danh sách → chi tiết"
+      - key: F09B-08
+        title: "Màn I004 soạn nháp: form tham số sinh từ rule_parameter_defs, so sánh với phiên bản bị thay thế"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S7
+        specs: [I004, wireframe I004, RUL-03]
+        deps: [F09B-04]
+        scope:
+          - "Thêm tham số mới không phải sửa màn; chênh lệch tô màu"
+        done:
+          - "Khớp wireframe I004"
+      - key: F09B-09
+        title: "Màn I005 duyệt / rollback phiên bản"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S7
+        specs: [I005, wireframe I004 (I005)]
+        deps: [F09B-05]
+        scope:
+          - "Hiện cảnh báo khi đã dùng 3/4 lần trong năm"
+        done:
+          - "E2E duyệt bởi người khác người lập"
+      - key: F09B-10
+        title: "Test phiên bản 業務規程: 5 lần duyệt / năm, duyệt đồng thời, hiệu lực giữa kỳ thưởng"
+        layer: QA
+        proto: New
+        role: QA-02
+        sprint: S7
+        specs: [DT-07, Q&A No.13]
+        scope:
+          - "Không hồi tố: phiên bản mới không đổi kết quả kỳ đã 確定"
+        done:
+          - "Kết quả test ghi vào test report sprint"

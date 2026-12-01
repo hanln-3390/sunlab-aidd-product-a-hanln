@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="60" y="24" font-size="15" font-weight="bold" fill="#1f2328">Burndown Sprint 1 (11/01–22/01/2027) · cam kết 68 SWP</text>
+<line x1="60" y1="320.0" x2="730" y2="320.0" stroke="#e5e7eb"/>
+<text x="52" y="324.0" text-anchor="end" fill="#57606a">0</text>
+<line x1="60" y1="250.0" x2="730" y2="250.0" stroke="#e5e7eb"/>
+<text x="52" y="254.0" text-anchor="end" fill="#57606a">17</text>
+<line x1="60" y1="180.0" x2="730" y2="180.0" stroke="#e5e7eb"/>
+<text x="52" y="184.0" text-anchor="end" fill="#57606a">34</text>
+<line x1="60" y1="110.0" x2="730" y2="110.0" stroke="#e5e7eb"/>
+<text x="52" y="114.0" text-anchor="end" fill="#57606a">51</text>
+<line x1="60" y1="40.0" x2="730" y2="40.0" stroke="#e5e7eb"/>
+<text x="52" y="44.0" text-anchor="end" fill="#57606a">68</text>
+<text x="60.0" y="338" text-anchor="middle" fill="#57606a">Bắt đầu</text>
+<text x="127.0" y="338" text-anchor="middle" fill="#57606a">11/01</text>
+<text x="194.0" y="338" text-anchor="middle" fill="#57606a">12/01</text>
+<text x="261.0" y="338" text-anchor="middle" fill="#57606a">13/01</text>
+<text x="328.0" y="338" text-anchor="middle" fill="#57606a">14/01</text>
+<text x="395.0" y="338" text-anchor="middle" fill="#57606a">15/01</text>
+<text x="462.0" y="338" text-anchor="middle" fill="#57606a">18/01</text>
+<text x="529.0" y="338" text-anchor="middle" fill="#57606a">19/01</text>
+<text x="596.0" y="338" text-anchor="middle" fill="#57606a">20/01</text>
+<text x="663.0" y="338" text-anchor="middle" fill="#57606a">21/01</text>
+<text x="730.0" y="338" text-anchor="middle" fill="#57606a">22/01</text>
+<line x1="60" y1="320" x2="730" y2="320" stroke="#57606a"/>
+<line x1="60" y1="40" x2="60" y2="320" stroke="#57606a"/>
+<polyline points="60.0,40.0 127.0,68.0 194.0,96.0 261.0,124.0 328.0,152.0 395.0,180.0 462.0,208.0 529.0,236.0 596.0,264.0 663.0,292.0 730.0,320.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="60.0,40.0 127.0,40.0 194.0,40.0 261.0,64.7 328.0,105.9 395.0,126.5 462.0,180.0 529.0,200.6 596.0,221.2 663.0,225.3 730.0,225.3" fill="none" stroke="#cf222e" stroke-width="2.5"/>
+<circle cx="60.0" cy="40.0" r="3.5" fill="#cf222e"/>
+<circle cx="127.0" cy="40.0" r="3.5" fill="#cf222e"/>
+<circle cx="194.0" cy="40.0" r="3.5" fill="#cf222e"/>
+<circle cx="261.0" cy="64.7" r="3.5" fill="#cf222e"/>
+<circle cx="328.0" cy="105.9" r="3.5" fill="#cf222e"/>
+<circle cx="395.0" cy="126.5" r="3.5" fill="#cf222e"/>
+<circle cx="462.0" cy="180.0" r="3.5" fill="#cf222e"/>
+<circle cx="529.0" cy="200.6" r="3.5" fill="#cf222e"/>
+<circle cx="596.0" cy="221.2" r="3.5" fill="#cf222e"/>
+<circle cx="663.0" cy="225.3" r="3.5" fill="#cf222e"/>
+<circle cx="730.0" cy="225.3" r="3.5" fill="#cf222e"/>
+<text x="724.0" y="215.3" text-anchor="end" fill="#cf222e">còn 23 SWP</text>
+<text x="60" y="366" fill="#57606a">— — lý tưởng   ━━ thực tế (SWP còn lại cuối ngày) · trục Y: SWP</text>
+</svg>

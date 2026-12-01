@@ -1,0 +1,166 @@
+epic:
+  key: E01
+  title: "F01 Xác thực, phân quyền & quản trị tài khoản"
+  lab1: F01
+  specs: [A001–A004, M001–M004, AUTH-01~04, ADM-01~07, ADR-009, GAP-20~23]
+  summary: "Đăng nhập có khóa tạm, MFA TOTP cho vai trò nhạy cảm, timeout phiên, đổi ca trên tablet, tài khoản và master."
+items:
+  - key: F01-01
+    title: "Khóa tạm 15 phút sau 5 lần đăng nhập sai trong 15 phút (AUTH-01)"
+    layer: BE
+    proto: Modify
+    role: BE-02
+    sprint: S2
+    specs: [A001, AUTH-01, ADR-009, GAP-21]
+    scope:
+      - "Đếm lần sai từ audit_logs theo tài khoản; hết 15 phút tự mở; ADM-06 mở khóa tay được"
+    done:
+      - "Test 5 lần sai → khóa, lần 6 đúng mật khẩu vẫn bị từ chối, sau 15 phút đăng nhập được"
+  - key: F01-02
+    kind: story
+    title: "MFA TOTP cho SYS-ADMIN, SETTLEMENT, RULE-ADMIN (A002)"
+    specs: [A002, AUTH-03, AUTH-04, ADR-009, GAP-20]
+  - key: F01-02a
+    parent: F01-02
+    title: "API đăng ký và xác minh TOTP, nâng phiên lên AAL2"
+    layer: BE
+    proto: New
+    role: BE-01
+    sprint: S2
+    specs: [AUTH-03, AUTH-04, ADR-009]
+    scope:
+      - "Dùng MFA của Supabase Auth; mã khôi phục 1 lần; ghi audit đăng ký / xác minh"
+    done:
+      - "Test đăng ký, xác minh đúng / sai, đăng nhập lại yêu cầu mã"
+  - key: F01-02b
+    parent: F01-02
+    title: "Chặn API cần AAL2 theo vai trò trong khung api()"
+    layer: BE
+    proto: New
+    role: BE-01
+    sprint: S2
+    specs: [ADR-009, API Design › Common Conventions]
+    deps: [F00-01, F01-02a]
+    scope:
+      - "Option aal2 của api(); API của 3 vai trò nhạy cảm từ chối phiên AAL1"
+    done:
+      - "Test ma trận vai trò × AAL1/AAL2 cho các API có option aal2"
+  - key: F01-02c
+    parent: F01-02
+    title: "Màn A002 đăng ký và nhập mã xác thực (QR, mã khôi phục)"
+    layer: FE
+    proto: New
+    role: FE-01
+    sprint: S2
+    specs: [A002, Screen List]
+    scope:
+      - "Luồng lần đầu (quét QR) và luồng đăng nhập thường (nhập 6 số)"
+    done:
+      - "E2E: tài khoản SETTLEMENT bắt buộc qua A002 mới vào được I001"
+  - key: F01-03
+    title: "Timeout phiên: idle 30 phút PC / 60 phút tablet, tối đa 12 giờ"
+    layer: BE
+    proto: New
+    role: BE-02
+    sprint: S2
+    specs: [ADR-009, GAP-22, Q-L4-04, AUTH-02 (cảnh báo outbox khi đăng xuất)]
+    scope:
+      - "Phân biệt thiết bị tablet hiện trường; cảnh báo trước khi hết phiên; outbox offline còn dữ liệu thì cảnh báo trước khi đăng xuất"
+    done:
+      - "Test giả lập thời gian cho 3 ngưỡng"
+  - key: F01-04
+    title: "Màn A003 đổi người dùng / chuyển ca trên tablet dùng chung"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S2
+    specs: [A003, ADR-007, ADR-009, GAP-23]
+    deps: [F00-05b]
+    scope:
+      - "Đổi người không cần đóng app; outbox của người trước vẫn gửi đúng tên người đó"
+    done:
+      - "E2E trên tablet: 2 nhân viên thay ca, audit ghi đúng người thao tác"
+  - key: F01-05
+    title: "A004 trang chủ theo vai trò (hoàn thiện màn rút gọn)"
+    layer: FE
+    proto: Modify
+    role: FE-01
+    sprint: S2
+    specs: [A004, COM-03]
+    scope:
+      - "Thẻ số liệu và lối tắt cho 7 vai trò theo dashboard API"
+    done:
+      - "Mỗi vai trò thấy đúng thẻ của mình; không lộ số liệu ngoài quyền"
+  - key: F01-06
+    title: "M001/M002 tài khoản: hoàn thiện CRUD, gán vai trò, mở khóa cả khóa tạm"
+    layer: FE
+    proto: Modify
+    role: FE-02
+    sprint: S2
+    specs: [M001, M002, ADM-01~06]
+    scope:
+      - "ADM-06 mở khóa tạm do F01-01; hiển thị lý do và thời điểm khóa"
+    done:
+      - "E2E tạo tài khoản → đăng nhập → khóa / mở khóa"
+  - key: F01-07
+    title: "M003 ma trận vai trò × permission (hoàn thiện màn rút gọn)"
+    layer: FE
+    proto: Modify
+    role: FE-02
+    sprint: S3
+    specs: [M003, ADM-07]
+    scope:
+      - "Chỉ xem, đọc từ ADM-07; lọc theo vai trò"
+    done:
+      - "Khớp ma trận quyền trong Screen Spec"
+  - key: F01-08
+    kind: story
+    title: "M004 quản lý master (bến, mặt hàng, lý do ngoại lệ, ngày nghỉ chợ)"
+    specs: [M004, COM-02]
+  - key: F01-08a
+    parent: F01-08
+    title: "API CRUD master và ngày nghỉ chợ (chưa có trong API List LAB-4)"
+    layer: BE
+    proto: New
+    role: BE-03
+    sprint: S3
+    specs: [M004, Database Design › market_holidays]
+    scope:
+      - "Không xóa cứng master đang được tham chiếu; đổi ngày nghỉ chợ của tháng đã tính thưởng phải cảnh báo"
+    done:
+      - "Test quyền SYS-ADMIN; audit mọi thay đổi"
+  - key: F01-08b
+    parent: F01-08
+    title: "Màn M004 quản lý master"
+    layer: FE
+    proto: New
+    role: FE-02
+    sprint: S3
+    specs: [M004]
+    deps: [F01-08a]
+    scope:
+      - "Tab theo loại master; lịch ngày nghỉ dạng lịch tháng"
+    done:
+      - "E2E thêm ngày nghỉ → 支払期限 của kỳ chưa tính thay đổi đúng"
+  - key: F01-09
+    title: "Kiểm thử phân quyền: 7 vai trò × API (permission + RLS)"
+    layer: QA
+    proto: Modify
+    role: QA-01
+    sprint: S3
+    specs: [M003, Screen Spec › permission]
+    scope:
+      - "Sinh ma trận test từ API List (82 API) × vai trò"
+    done:
+      - "Mọi ô ma trận có kết quả; sai lệch mở thành bug"
+  - key: F01-10
+    title: "[Làm rõ] Q-L4-04 idle timeout 60 phút trên tablet dùng chung"
+    layer: Clarify
+    proto: New
+    role: BrSE-01
+    sprint: S1
+    specs: [Q-L4-04, ADR-009]
+    scope:
+      - "Hỏi KH: nhân viên đeo găng dùng tablet chung, 60 phút có chấp nhận được về bảo mật"
+    done:
+      - "Có câu trả lời ghi vào Q&A List; ADR-009 cập nhật nếu đổi"

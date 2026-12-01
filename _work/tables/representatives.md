@@ -1,0 +1,7 @@
+| Issue | Skill chấm (Scope × Complexity → SWP) | Lý do skill chọn | Bạn chốt | Lý do |
+|---|---|---|---|---|
+| [[F01-10]] | 1 × 0 → **1** | thấp nhất | Giữ nguyên 1 (≈ 4 giờ) | Giữ: 1 câu hỏi cho 1 buổi họp, ghi Q&A, cập nhật ADR-009 nếu đổi; không code. 1 SWP ≈ 4 giờ đủ cho soạn câu hỏi + họp + ghi lại |
+| [[F11-08]] | 3 × 1 → **4** | trung vị | Giữ nguyên 4 (≈ 15 giờ) | Giữ: 1 màn mới (K003) + 1 thao tác ghi (gửi lại có audit), trạng thái đơn giản (lọc failed). Tương đương mức 1 màn danh sách có 1 thao tác của LAB-1 |
+| [[F15-10]] | 5 × 3 → **10** | cao nhất | Giữ nguyên 10 (≈ 38 giờ) | Giữ mức khó (dựng dữ liệu giả quy mô 3 năm + kịch bản cao điểm + đo JOB-04 trước 11:00). Nhưng ≈ 38 giờ vượt ngưỡng 24 giờ → tách 'dựng dữ liệu' / 'chạy đo + báo cáo' khi lập kế hoạch Sprint 9 |
+| [[F00-07]] | 5 × 3 → **10** | xa trung vị nhất | Giữ nguyên 10 (≈ 38 giờ) | Giữ: hàng đợi + retry 1 / 5 / 15 phút + không mất việc khi tắt worker giữa chừng là việc có rủi ro vận hành (ADR-008). ≈ 38 giờ vượt 24 giờ → tách 'khung hàng đợi' / 'retry + health' khi vào Sprint 2 |
+| [[F02-08]] | 1 × 0 → **1** | độ tin cậy thấp nhất | Giữ nguyên 1 (≈ 4 giờ) | Giữ: soạn checklist nháp từ prototype rồi hỏi KH. Độ tin cậy thấp chỉ vì không có discipline phù hợp cho việc làm rõ (Unknown theo contract), không phải do thiếu thông tin |

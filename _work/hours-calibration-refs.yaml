@@ -1,0 +1,31 @@
+# Dòng estimate LAB-1 (sheet 01_BE, cột ngày làm Implement) có issue LAB-5 tương ứng 1-1, đều là việc New (không tái dùng prototype).
+# Giờ LAB-1 = ngày × (1 + UT 0,5 + Fix bug 0,3) × 7 giờ — cùng hệ số với WBS 61,25 MM.
+factor_per_day: 12.6
+refs:
+  - lab1: "F02 · Job cảnh báo hết hạn 60/30 ngày"
+    days: 1.5
+    issues: [F02-06]
+  - lab1: "F02 · Import CSV gia hạn hằng năm (Q&A 12)"
+    days: 1.5
+    issues: [F02-07a]
+  - lab1: "F07 · Job phát hiện giao hàng chậm > 2 giờ"
+    days: 1.5
+    issues: [F07-04]
+  - lab1: "F07 · Chuyển giao hàng dở dang sang kỳ sau khi khóa kỳ"
+    days: 2
+    issues: [F07-05]
+  - lab1: "F08 · Xuất CSV Shift_JIS + đẩy SFTP + retry + lịch sử"
+    days: 4
+    issues: [F08-05a, F08-05b]
+  - lab1: "F08 · Mở lại chốt sổ + duyệt"
+    days: 2
+    issues: [F08-03a, F08-03b]
+  - lab1: "F08 · Tranh chấp: CRUD, SLA 5 ngày, nhắc quá hạn"
+    days: 3
+    issues: [F08-04a, F08-04b]
+  - lab1: "F06 · Phê duyệt 2 cấp có điều kiện, ngưỡng cấu hình"
+    days: 4
+    issues: [F06-03a, F06-03c]
+  - lab1: "F00 · Dịch vụ đính kèm file (upload, giới hạn dung lượng)"
+    days: 3
+    issues: [F13-01a, F13-01b, F13-01c]

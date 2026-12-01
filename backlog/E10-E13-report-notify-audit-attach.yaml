@@ -1,0 +1,377 @@
+epics:
+  - epic:
+      key: E10
+      title: "F10 Báo cáo (RPT-01〜12)"
+      lab1: F10
+      specs: [J001, J002, RPT-01 (API), RPT-02 (API), Q&A No.15]
+      summary: "12 báo cáo theo mẫu hiện hành của chợ, xem trên màn và CSV; 3 báo cáo có PDF. LAB-4 chưa có thiết kế chi tiết nên có issue thiết kế trước."
+    items:
+      - key: F10-01
+        title: "Thiết kế chi tiết 12 báo cáo theo mẫu hiện hành (cột, tham số, nguồn dữ liệu)"
+        layer: Doc
+        proto: New
+        role: BE-03
+        sprint: S7
+        specs: [Q&A No.15, PREMISE LAB-5 AS-L5-02]
+        scope:
+          - "Mỗi báo cáo: tham số, cột, công thức, bảng nguồn, quyền xem; KH xác nhận trước khi code"
+        done:
+          - "Tài liệu 12 báo cáo được BrSE gửi KH và có xác nhận"
+      - key: F10-02
+        title: "Khung báo cáo: tham số, phân trang, xuất CSV, quyền theo từng báo cáo"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S8
+        specs: [RPT-01 (API), RPT-02 (API), J002]
+        deps: [F10-01]
+        scope:
+          - "Đăng ký báo cáo bằng khai báo (query + cột); CSV ghi audit xuất dữ liệu"
+        done:
+          - "Thêm 1 báo cáo mới không sửa khung; test quyền"
+      - key: F10-03
+        title: "Báo cáo RPT-01 và RPT-02 (query + định nghĩa cột)"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Đối chiếu tổng với bảng đối chiếu ngày H001"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-04
+        title: "Báo cáo RPT-03 và RPT-04"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Query + định nghĩa cột theo tài liệu F10-01"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-05
+        title: "Báo cáo RPT-05 và RPT-06"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Query + định nghĩa cột theo tài liệu F10-01"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-06
+        title: "Báo cáo RPT-07 và RPT-08"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Query + định nghĩa cột theo tài liệu F10-01"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-07
+        title: "Báo cáo RPT-09 và RPT-10"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Query + định nghĩa cột theo tài liệu F10-01"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-08
+        title: "Báo cáo RPT-11 và RPT-12"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S8
+        specs: [Q&A No.15, F10-01]
+        deps: [F10-02]
+        scope:
+          - "Query + định nghĩa cột theo tài liệu F10-01"
+        done:
+          - "Test số liệu với dữ liệu giả có đáp án tính tay"
+      - key: F10-09
+        title: "Xuất PDF cho RPT-01, RPT-05, RPT-07 (font tiếng Nhật, khổ A4)"
+        layer: FE
+        proto: New
+        role: FE-01
+        sprint: S8
+        specs: [Q&A No.15]
+        deps: [F10-03, F10-05, F10-06]
+        scope:
+          - "Bố cục theo mẫu hiện hành; ngắt trang có lặp tiêu đề bảng"
+        done:
+          - "So khớp bằng mắt với mẫu do KH xác nhận"
+      - key: F10-10
+        title: "Màn J001 / J002 báo cáo (hoàn thiện màn rút gọn)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S8
+        specs: [J001, J002]
+        deps: [F10-02]
+        scope:
+          - "Form tham số sinh từ khai báo báo cáo; nút CSV / PDF theo báo cáo"
+        done:
+          - "E2E 12 báo cáo mở được"
+  - epic:
+      key: E11
+      title: "F11 Thông báo"
+      lab1: F11
+      specs: [K001–K003, COM-04, COM-05, JOB-05, ADR-008, GAP-04, Q&A No.17, FR-NOTIFY-03]
+      summary: "Thông báo in-app + email qua outbox có retry; cấu hình người nhận (K002) và lịch sử gửi (K003) chưa có thiết kế ở LAB-4."
+    items:
+      - key: F11-01
+        title: "Outbox notification_deliveries cho email"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S8
+        specs: [GAP-04, ADR-008, Database Design › notification_deliveries]
+        scope:
+          - "Ghi outbox cùng transaction với sự kiện nghiệp vụ"
+        done:
+          - "Test rollback nghiệp vụ không để lại outbox"
+      - key: F11-02
+        title: "JOB-05 worker gửi email, retry 3 lần (1 / 5 / 15 phút)"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S8
+        specs: [JOB-05, ADR-008]
+        deps: [F00-07, F11-01]
+        scope:
+          - "Hết retry → trạng thái failed, hiện ở K003"
+        done:
+          - "Test với dịch vụ email giả lập lỗi"
+      - key: F11-03
+        title: "Nối sự kiện nghiệp vụ vào thông báo (hết hạn tư cách, SLA tranh chấp, lỗi xuất kế toán, lỗi job, bảo mật, giao chậm)"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S8
+        specs: [Q&A No.17, BR-NOTIFY-01]
+        deps: [F11-01]
+        scope:
+          - "Người nhận theo vai trò; mức Critical gửi cả email"
+        done:
+          - "Mỗi sự kiện có test sinh đúng thông báo"
+      - key: F11-04
+        title: "Thiết kế K002 / K003 và cấu hình người nhận (FR-NOTIFY-03, để lại từ LAB-4)"
+        layer: Doc
+        proto: New
+        role: BrSE-01
+        sprint: S7
+        specs: [FR-NOTIFY-03, traceability LAB-4]
+        scope:
+          - "Wireframe + API cấu hình; phạm vi cấu hình: người nhận theo vai trò, bật / tắt email"
+        done:
+          - "Wireframe K002, K003 và đặc tả API được review"
+      - key: F11-05
+        title: "API cấu hình thông báo (chưa có trong API List LAB-4)"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S8
+        specs: [FR-NOTIFY-03, PREMISE LAB-5 S-04]
+        deps: [F11-04]
+        scope:
+          - "Đọc / lưu cấu hình theo loại sự kiện; audit thay đổi"
+        done:
+          - "Test quyền SYS-ADMIN"
+      - key: F11-06
+        title: "Màn K001 thông báo (hoàn thiện màn rút gọn)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S8
+        specs: [K001, COM-04, COM-05]
+        scope:
+          - "Lọc chưa đọc / mức độ; đánh dấu đã đọc hàng loạt"
+        done:
+          - "E2E"
+      - key: F11-07
+        title: "Màn K002 cấu hình thông báo"
+        layer: FE
+        proto: New
+        role: FE-02
+        sprint: S8
+        specs: [K002]
+        deps: [F11-05]
+        scope:
+          - "Theo wireframe của F11-04"
+        done:
+          - "E2E đổi cấu hình → thông báo gửi đúng người"
+      - key: F11-08
+        title: "Màn K003 lịch sử gửi và hàng đợi lỗi (gửi lại)"
+        layer: FE
+        proto: New
+        role: FE-01
+        sprint: S8
+        specs: [K003]
+        deps: [F11-02]
+        scope:
+          - "Lọc failed; gửi lại tay ghi audit"
+        done:
+          - "E2E"
+  - epic:
+      key: E12
+      title: "F12 Audit trail"
+      lab1: F12
+      specs: [L001–L003, AUD-01, AUD-02, GAP-24, FR-AUDIT-02]
+      summary: "Tìm kiếm audit nhanh với dữ liệu 3 năm, audit thao tác xem thông tin cá nhân, nhật ký vận hành."
+    items:
+      - key: F12-01
+        title: "Audit thao tác xem thông tin cá nhân (chi tiết người tham gia, xuất CSV, xem file)"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S9
+        specs: [GAP-24, Architecture §7, Data Encryption Checklist]
+        scope:
+          - "Ghi người xem, đối tượng, thời điểm; không ghi nội dung cá nhân vào log"
+        done:
+          - "Test từng điểm xem / xuất"
+      - key: F12-02
+        title: "Index và test hiệu năng tìm audit p95 ≤ 2 giây với dữ liệu 3 năm"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S9
+        specs: [FR-AUDIT-02, AUD-01, NFR › Performance]
+        scope:
+          - "Sinh dữ liệu audit giả quy mô 3 năm; tối ưu index theo bộ lọc của L001"
+        done:
+          - "Kết quả đo p95 ghi vào báo cáo hiệu năng"
+      - key: F12-03
+        title: "L001 / L002 tìm kiếm và chi tiết audit: rà soát, hiển thị trước / sau"
+        layer: FE
+        proto: As-built
+        role: FE-02
+        sprint: S9
+        specs: [L001, L002, AUD-01, AUD-02]
+        scope:
+          - "Giữ hành vi as-built; bổ sung lọc theo loại thao tác mới (xem thông tin cá nhân, job)"
+        done:
+          - "E2E"
+      - key: F12-04
+        title: "L003 nhật ký vận hành: lịch sử job, lỗi worker"
+        layer: FE
+        proto: New
+        role: FE-01
+        sprint: S9
+        specs: [L003, ADR-008]
+        deps: [F00-06, F00-07]
+        scope:
+          - "Đọc audit entity_type = job và trạng thái worker; lọc theo job"
+        done:
+          - "E2E"
+  - epic:
+      key: E13
+      title: "F13 Chứng từ & lưu trữ"
+      lab1: F13
+      specs: [M005, ATT-01, ATT-02, JOB-08, JOB-09, ADR-010, GAP-06, Q&A No.23]
+      summary: "File đính kèm trong Storage private, signed URL, sao lưu sang bucket dự phòng, lưu trữ lạnh sau 3 năm và yêu cầu khôi phục."
+    items:
+      - key: F13-01
+        kind: story
+        title: "File đính kèm dùng chung (ảnh thẩm định, chứng cứ, ngoại lệ)"
+        specs: [ADR-010, GAP-06, ATT-01, ATT-02]
+      - key: F13-01a
+        parent: F13-01
+        title: "Bucket Storage private, bảng attachments và policy truy cập"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S3
+        specs: [ADR-010, Database Design › attachments]
+        scope:
+          - "Quyền theo entity_type; file chưa gắn quá 24 giờ bị dọn"
+        done:
+          - "Test policy: người không có quyền không đọc được"
+      - key: F13-01b
+        parent: F13-01
+        title: "API ATT-01 cấp signed upload URL, kiểm loại / dung lượng / số file"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S3
+        specs: [ATT-01, Q&A No.23]
+        deps: [F13-01a]
+        scope:
+          - "Khoảng 3 MB / file; sai loại → ATTACHMENT_INVALID"
+        done:
+          - "Test file đúng / sai loại / quá dung lượng"
+      - key: F13-01c
+        parent: F13-01
+        title: "API ATT-02 signed URL 5 phút và audit attachment.view"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S3
+        specs: [ATT-02, GAP-24]
+        deps: [F13-01a]
+        scope:
+          - "Mỗi lần xem ghi audit; URL hết hạn sau 5 phút"
+        done:
+          - "Test URL hết hạn"
+      - key: F13-01d
+        parent: F13-01
+        title: "Component upload / xem ảnh dùng chung (camera tablet, nén ảnh)"
+        layer: FE
+        proto: New
+        role: FE-01
+        sprint: S3
+        specs: [ADR-010, C004, G003]
+        deps: [F13-01b]
+        scope:
+          - "Chụp từ camera tablet, nén trước khi upload, hàng đợi khi offline"
+        done:
+          - "Dùng được ở C004, G003, B004"
+      - key: F13-02
+        title: "JOB-08 sao lưu file mới sang bucket dự phòng mỗi 15 phút"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S9
+        specs: [JOB-08, NFR-AVL-03]
+        deps: [F00-07, F13-01a]
+        scope:
+          - "Chỉ sao lưu file mới / đổi; ghi kết quả vào audit job"
+        done:
+          - "Test khôi phục 1 file từ bản dự phòng"
+      - key: F13-03
+        title: "JOB-09 chuyển file quá 3 năm sang lưu trữ lạnh và xử lý yêu cầu khôi phục"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S9
+        specs: [JOB-09, DR-RET-01, ADR-010]
+        deps: [F00-07, F13-01a]
+        scope:
+          - "Ngày 1 hằng tháng 13:00 JST; khôi phục theo yêu cầu từ M005"
+        done:
+          - "Test giả lập ngày tạo file 3 năm trước"
+      - key: F13-04
+        title: "Màn M005 tìm chứng từ và yêu cầu khôi phục"
+        layer: FE
+        proto: New
+        role: FE-02
+        sprint: S9
+        specs: [M005]
+        deps: [F13-03]
+        scope:
+          - "Tìm theo đối tượng / ngày; trạng thái yêu cầu khôi phục"
+        done:
+          - "E2E"

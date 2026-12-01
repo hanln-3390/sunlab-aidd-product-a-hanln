@@ -1,0 +1,291 @@
+epics:
+  - epic:
+      key: E14
+      title: "F14 Chuyển đổi dữ liệu (migration 3 wave)"
+      lab1: F14
+      specs: [N001, N002, MIG-02, MIG-03, Q&A No.5, Q&A No.10, Q&A No.20]
+      summary: "Nạp master còn hiệu lực và 3 năm giao dịch / giao hàng / thanh quyết toán theo 3 wave, 2 lần rehearsal, cutover trong 2 ngày nghỉ Obon."
+    items:
+      - key: F14-01
+        title: "Mapping 6 nguồn Excel và fixture CSV sang bảng đích"
+        layer: Doc
+        proto: New
+        role: BE-04
+        sprint: S5
+        specs: [Q&A No.5, Q&A No.10, MIG-02]
+        scope:
+          - "Bảng mapping cột → cột, quy tắc chuyển mã, giá trị mặc định; dữ liệu mẫu do KH cung cấp sau NDA"
+        done:
+          - "KH xác nhận mapping"
+      - key: F14-02
+        title: "Khung import theo wave: upload, kiểm tra, báo lỗi dòng, chạy lại (N001)"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S6
+        specs: [N001, MIG-03]
+        deps: [F14-01]
+        scope:
+          - "Chạy lại không nhân đôi dữ liệu; dùng lại cho import CSV gia hạn (F02-07a)"
+        done:
+          - "Test chạy 2 lần cùng file"
+      - key: F14-03
+        title: "Màn N001 / N002 và báo cáo đối chiếu số lượng, tổng tiền theo wave"
+        layer: FE
+        proto: New
+        role: FE-02
+        sprint: S7
+        specs: [N001, N002, MIG-03]
+        deps: [F14-02]
+        scope:
+          - "Đối chiếu số dòng và tổng tiền nguồn / đích"
+        done:
+          - "E2E 1 wave nhỏ"
+      - key: F14-04
+        title: "Quy tắc làm sạch dữ liệu và xử lý bản ghi không hợp lệ"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S6
+        specs: [MIG-02]
+        deps: [F14-01]
+        scope:
+          - "Bản ghi lỗi tách riêng kèm lý do; KH quyết định sửa hay bỏ"
+        done:
+          - "Test với fixture dữ liệu bẩn"
+      - key: F14-05
+        title: "Wave 1: người tham gia và tư cách (~420 hồ sơ)"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S6
+        specs: [Q&A No.10, ADR-006]
+        deps: [F14-02, F14-04]
+        scope:
+          - "Trạng thái nạp theo căn cứ 登録 / 許可 / 承認; lịch sử trạng thái cũ chỉ lưu tham chiếu"
+        done:
+          - "Đối chiếu 100% số hồ sơ"
+      - key: F14-06
+        kind: story
+        title: "Wave 2: lot và giao dịch 3 năm (~525.000 giao dịch)"
+        specs: [Q&A No.10]
+      - key: F14-06a
+        parent: F14-06
+        title: "Script migrate lot và giao dịch, giữ origin_business_date và số giao dịch cũ"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S7
+        specs: [Q&A No.10, Database Design › lots, trades]
+        deps: [F14-05]
+        scope:
+          - "Giao dịch đã giao xong có delivery_completed_on để kỳ thưởng lịch sử khớp (S-02)"
+        done:
+          - "Đối chiếu tổng tiền theo tháng"
+      - key: F14-06b
+        parent: F14-06
+        title: "Hiệu năng nạp 525.000 dòng (theo lô, tạm tắt trigger audit, đối chiếu)"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S7
+        specs: [Q&A No.20]
+        deps: [F14-06a]
+        scope:
+          - "Toàn bộ wave 2 chạy xong trong cửa sổ cutover 2 ngày"
+        done:
+          - "Đo thời gian trên STG"
+      - key: F14-07
+        title: "Wave 3: giao hàng, thanh quyết toán 3 năm và kỳ thưởng lịch sử dạng tham chiếu"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: S8
+        constraint: true
+        specs: [Q&A No.10, PREMISE LAB-5 S-03]
+        deps: [F14-06a]
+        scope:
+          - "Kỳ thưởng lịch sử nạp với source = migrated, không tính lại (F09A-08)"
+        done:
+          - "Đối chiếu tổng tiền thưởng theo tháng với sổ cũ"
+      - key: F14-08
+        title: "Rehearsal migration lần 1 và đối chiếu"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: SIT
+        specs: [MIG-03]
+        deps: [F14-05, F14-06b, F14-07]
+        scope:
+          - "Chạy đủ 3 wave trên STG với bản sao dữ liệu đã che"
+        done:
+          - "Báo cáo đối chiếu + danh sách lỗi"
+      - key: F14-09
+        title: "Rehearsal migration lần 2, đối chiếu và sign-off"
+        layer: BE
+        proto: New
+        role: BE-04
+        sprint: UAT
+        specs: [MIG-03]
+        deps: [F14-08]
+        scope:
+          - "Đo thời gian thật để chốt kịch bản cutover"
+        done:
+          - "KH ký đối chiếu"
+      - key: F14-10
+        title: "Kịch bản cutover 2 ngày nghỉ Obon và phương án quay lui"
+        layer: Doc
+        proto: New
+        role: BE-04
+        sprint: UAT
+        specs: [Q&A No.20]
+        deps: [F14-09]
+        scope:
+          - "Mốc giờ, người làm, điểm dừng quay lui"
+        done:
+          - "Review với KH trong go-live readiness"
+  - epic:
+      key: E15
+      title: "Hạ tầng, bảo mật & NFR"
+      lab1: "Hạ tầng + NFR"
+      specs: [Architecture.md, ADR-001, ADR-002, ADR-008, NFR (120 hạng mục), Data Encryption Checklist, GAP-01]
+      summary: "Môi trường Vercel + Supabase tại Tokyo, CI/CD, worker có IP tĩnh, giám sát, DR, bảo mật và kiểm thử phi chức năng. LAB-1 ước lượng trên AWS; LAB-4 đã đổi stack (DD-05)."
+    items:
+      - key: F15-01
+        title: "Chuyển region Vercel hnd1 / Supabase ap-northeast-1, plan trả phí và PITR"
+        layer: Infra
+        proto: Modify
+        role: INF-01
+        sprint: S1
+        specs: [GAP-01, ADR-002]
+        scope:
+          - "Tạo project mới tại Tokyo, chuyển schema + dữ liệu giả, bật PITR"
+        done:
+          - "Ứng dụng DEV chạy ở Tokyo; đo latency từ Nhật"
+      - key: F15-02
+        title: "3 môi trường DEV / STG / PROD, quản lý secret, migration DB theo môi trường"
+        layer: Infra
+        proto: New
+        role: INF-01
+        sprint: S1
+        specs: [Architecture › môi trường, ADR-001]
+        scope:
+          - "Mỗi môi trường 1 project Supabase + Vercel; secret không nằm trong repo"
+        done:
+          - "Deploy được cùng 1 commit lên 3 môi trường"
+      - key: F15-03
+        title: "CI GitHub Actions: lint, typecheck, unit test, test DB function, kiểm migration; E2E trên STG"
+        layer: Infra
+        proto: Modify
+        role: INF-01
+        sprint: S1
+        specs: [NFR › Maintainability, ADR-003]
+        deps: [F00-11]
+        scope:
+          - "PR không qua CI không merge được"
+        done:
+          - "Pipeline chạy < 15 phút"
+      - key: F15-04
+        title: "Hạ tầng worker ngoài Vercel: container, IP tĩnh cho SFTP, pipeline deploy"
+        layer: Infra
+        proto: New
+        role: INF-01
+        sprint: S2
+        specs: [ADR-008, Q-L4-06]
+        deps: [F15-02]
+        scope:
+          - "IP tĩnh để KH whitelist nếu cần (Q-L4-06); restart tự động"
+        done:
+          - "Worker mẫu chạy trên STG, có health check"
+      - key: F15-05
+        title: "Giám sát: uptime từ ngoài (JOB-10), log tập trung, cảnh báo lỗi job / worker"
+        layer: Infra
+        proto: New
+        role: INF-01
+        sprint: S2
+        specs: [JOB-10, COM-06, NFR-AVL-01]
+        deps: [F15-02]
+        scope:
+          - "Cảnh báo tới kênh của đội vận hành"
+        done:
+          - "Tắt worker thử → nhận cảnh báo trong 5 phút"
+      - key: F15-06
+        title: "SFTP và dịch vụ email cho môi trường test kế toán trên STG"
+        layer: Infra
+        proto: New
+        role: INF-01
+        sprint: S6
+        specs: [Q&A No.9, ADR-008]
+        deps: [F15-04]
+        scope:
+          - "SFTP giả lập cho test; tài khoản email gửi có SPF / DKIM"
+        done:
+          - "JOB-06 gửi thử thành công trên STG"
+      - key: F15-07
+        title: "Sao lưu, DR: runbook khôi phục và diễn tập RTO / RPO"
+        layer: Infra
+        proto: New
+        role: INF-01
+        sprint: S9
+        specs: [ADR-002, NFR › Availability, Q-L4-05]
+        scope:
+          - "Khôi phục DB bằng PITR và file từ bucket dự phòng"
+        done:
+          - "Biên bản diễn tập đạt RTO / RPO đã cam kết"
+      - key: F15-08
+        title: "Bảo mật ứng dụng: header, rate limit, firewall, rà soát RLS"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S9
+        specs: [NFR › Security, Architecture §7]
+        scope:
+          - "Rate limit đăng nhập và API ghi; CSP; rà policy RLS mọi bảng"
+        done:
+          - "Checklist bảo mật đạt"
+      - key: F15-09
+        title: "Áp dụng quyết định của Data Encryption Checklist (mã hóa, che dữ liệu trong log)"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S9
+        specs: [Data Encryption Checklist]
+        scope:
+          - "Theo từng loại thông tin cá nhân đã quyết định mã hóa / biện pháp thay thế"
+        done:
+          - "Đối chiếu từng dòng checklist với code"
+      - key: F15-10
+        title: "Test hiệu năng: p95 API và JOB-04 xong trước 11:00 với dữ liệu 3 năm"
+        layer: QA
+        proto: New
+        role: QA-02
+        sprint: S9
+        specs: [NFR › Performance, FIG-LOAD-01]
+        deps: [F08-01]
+        scope:
+          - "Kịch bản cao điểm buổi sáng; dữ liệu giả quy mô 3 năm"
+        done:
+          - "Báo cáo hiệu năng có số đo"
+      - key: F15-11
+        title: "Test bảo mật (quét tự động, phân quyền ngang, upload file độc)"
+        layer: QA
+        proto: New
+        role: QA-02
+        sprint: S9
+        specs: [NFR › Security]
+        deps: [F15-08]
+        scope:
+          - "Quét trên STG; kiểm truy cập dữ liệu người khác qua id"
+        done:
+          - "Không còn lỗi mức High"
+      - key: F15-12
+        title: "[Làm rõ] Q-L4-05 RTO / RPO có áp dụng cho sự cố toàn region không"
+        layer: Clarify
+        proto: New
+        role: BrSE-01
+        sprint: S1
+        specs: [Q-L4-05, ADR-002]
+        scope:
+          - "Nếu có: cần bản sao dữ liệu ở region khác, tăng chi phí cloud"
+        done:
+          - "Câu trả lời ghi vào Q&A List; ADR-002 cập nhật"

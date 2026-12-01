@@ -1,0 +1,991 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-003",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#178",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "New screen K003 with failed filter plus manual resend action writing audit: screen + endpoint wiring (S3); ordinary resend state, bounded (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#179",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Audit logging at 3 view points (participant detail, CSV export, file view): several components in one layer (S3); simple write with no-PII rule (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#18",
+   "primaryDiscipline": "API",
+   "workType": "refactor",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Modify api()/callRpc/fromDbError framework: error-code map, request id logging, AAL2 hook across route layer (S3); full P0001 code-to-HTTP mapping with unknown-code fallback, 100% coverage (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"Modify\" means change existing code."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#180",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "algorithmic"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Synthetic 3-year audit data plus index tuning for L001 filters: one DB area, few related changes (S2); perf tuning to p95 target needs query-plan reasoning (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"Modify\" means change existing code."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#181",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 0,
+   "initialSWP": 2,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "As-built review of L001/L002 plus a new operation-type filter: two screens, mostly existing code (S2); routine (C0).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"As-built\" means review and add tests only."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#182",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "New L003 screen reading audit job entries and worker status with job filter: screen + data read wiring (S3); bounded (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#184",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Private bucket, attachments table, per-entity_type policies, 24h cleanup of unattached files: several components (S3); non-trivial permissions and cleanup state (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#185",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "One endpoint ATT-01 signed upload URL with type/size/count validation: endpoint plus ordinary validation (S2); standard (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#186",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "One endpoint ATT-02 signed URL with 5-minute expiry plus audit on each view (S2); bounded expiry/audit logic (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#187",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Shared upload/view component reused in C004, G003, B004 (S3); camera capture, client compression and offline queue are material state/device behavior (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#188",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "JOB-08 15-minute incremental copy to backup bucket with audit result and restore test: job + storage + audit (S3); change detection, scheduling, restore reliability (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#189",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "JOB-09 monthly archive of >3-year files to cold storage plus on-demand restore from M005: job + storage + request handling (S3); scheduling, retention state, restore flow (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#19",
+   "primaryDiscipline": "API",
+   "workType": "refactor",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Review all zod schemas for Japanese messages and real-date validation: many schemas in one layer (S3); ordinary validation (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"Modify\" means change existing code."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#190",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "One new screen M005 with search and restore request status: one screen with small form (S2); bounded (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#191",
+   "primaryDiscipline": "Migration",
+   "workType": "documentation",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Mapping doc for 6 Excel sources plus CSV fixtures: multiple sources but doc-only (S3); code conversion rules and defaults, customer data dependency (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [
+    "Depends on customer-provided data/confirmation."
+   ],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#192",
+   "primaryDiscipline": "Migration",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "migration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Wave import framework: upload, validation, row-error report, rerun, reused for renewal CSV (S3); idempotent rerun without duplication is material migration reasoning (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#193",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Screens N001/N002 plus reconciliation report of row counts and totals per wave: two screens + report (S3); straightforward aggregation (C1).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#194",
+   "primaryDiscipline": "Migration",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Cleansing rules and quarantine of invalid records with reasons: one rule layer (S2); several edge cases, customer decision on fix/drop (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#195",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "migration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Wave 1 load of ~420 participant/eligibility records with status derivation from 3 bases, 100% reconciliation (S3); state mapping and legacy history as reference (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#197",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Migrate lots and trades keeping origin_business_date, old numbers, delivery_completed_on (S3); history-preserving mapping affecting bonus periods, monthly total reconciliation (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#198",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration",
+    "operational-safety",
+    "algorithmic"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 5,
+   "initialSWP": 9,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Single load path of 525,000 rows (batching, trigger disable, reconcile) measured on STG (S3); high-volume load within 2-day cutover window, audit trigger handling is rollback/time-sensitive (C5).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#199",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Wave 3 load of deliveries, 3 years of settlements and historical bonus periods as reference with source=migrated (S3); no-recompute rule for the completion-bonus constraint and reconciliation (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#20",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "algorithmic"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Generated shared message module consumed by FE toast and BE response plus CI generation script (S3); codegen with parameterized messages (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#200",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration",
+    "release-wide"
+   ],
+   "complexitySignature": [
+    "migration",
+    "operational-safety"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 3,
+   "initialSWP": 10,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Full rehearsal of 3 waves on STG with masked copy, reconciliation report and error list: whole migration workflow (S5); controlled backfill rehearsal (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#201",
+   "primaryDiscipline": "Migration",
+   "workType": "migration",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "migration",
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Second rehearsal: timing measurement, reconciliation, customer sign-off (S3); repeat of existing procedure with timing analysis (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#202",
+   "primaryDiscipline": "Migration",
+   "workType": "documentation",
+   "scopeSignature": [
+    "multi-component",
+    "data-migration"
+   ],
+   "complexitySignature": [
+    "operational-safety"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 3,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Cutover runbook for 2-day Obon window with timeline, owners, rollback stop points (S2, doc only); rollback-sensitive planning (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [
+    "Depends on customer-provided data/confirmation."
+   ],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#203",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "migration",
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Move Vercel and Supabase to Tokyo, new project, schema + data transfer, enable PITR, latency measurement (S3); region migration with paid plan/PITR rollout (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#204",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "operational-safety"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 2,
+   "initialSWP": 8,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "3 environments each with Supabase + Vercel projects, secret management, per-env DB migration, same-commit deploy (S5); standard but multi-environment coupling (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#205",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "GitHub Actions pipeline with lint, typecheck, unit, DB function tests, migration check, STG E2E, merge gate, <15 min (S3); several stages with staging dependency (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"Modify\" means change existing code."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#206",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "external-integration",
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Worker container outside Vercel, static IP for SFTP whitelisting, auto restart, deploy pipeline, health check (S3); static IP and external SFTP constraint, restart safety (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#207",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "External uptime (JOB-10), centralized logging, alerts for job/worker failure to ops channel (S3); alert routing and failure paths, 5-minute alert test (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#208",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Simulated SFTP plus email service with SPF/DKIM for STG accounting test, JOB-06 send test (S3); external protocol and DNS auth setup (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#209",
+   "primaryDiscipline": "Infra",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "operational-safety"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "DR runbook and drill restoring DB via PITR and files from backup bucket against RTO/RPO (S3); rollback-sensitive restore operations (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#21",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "concurrency"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 3,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Shared helper for idempotency by client_request_id and business_date check used by LOT-02/06, DEL-03/04, TRD-09 (S2); duplicate-request replay semantics and DAY_CLOSED conflict (C3).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"New\" means built from scratch."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#210",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "operational-safety"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 2,
+   "initialSWP": 8,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Security headers/CSP, login and write-API rate limiting, firewall, RLS policy review for every table (S5); security checklist rules with moderate edge cases (C2).",
+   "assumptions": [
+    "Short body; scope inferred from title and bullets."
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: \"Modify\" means change existing code."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

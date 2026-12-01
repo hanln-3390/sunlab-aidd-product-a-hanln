@@ -1,0 +1,842 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-002",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#143",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built: review+test one finalize function (deadline gate, lock, final recalc); state/date-boundary logic.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "PREMISE.md AS-L5-04; task-breakdown.md §1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#144",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two endpoints (INC-01, INC-03) with version/source_period delta rows; period-state edge cases.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#145",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One screen I001 with formula, period select, version preview, chip; ordinary state, role-based read-only.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#146",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Screen I002: recalc, confirm lock, CSV export, grouped adjustment rows, E2E; lock/deadline state.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#147",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One CSV export endpoint with BOM encoding and audit write; standard implementation.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#148",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 2,
+   "initialSWP": 8,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": ">=40 automated golden/boundary cases across deadline, threshold, rate change, credit notes; hand-computed expectations.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#149",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Integration tests of corrections vs finalized period across 2 layers; multiple scenarios, delta-sum invariants.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#150",
+   "primaryDiscipline": "Unknown",
+   "workType": "investigation",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Clarify task: prepare question, meeting, record Q&A; no code.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "task-breakdown.md §1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#151",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two tables plus two functions with business-date versioned lookup and p95 target.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#152",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Seed of ~7 parameter definitions with type/range validation; standard.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#153",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 1,
+   "initialSWP": 1,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Single endpoint modification returning effective params; simple permission handling.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#154",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One function copying params from superseded version, date rule, revalidate, ownership guard; several state rules.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#155",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Moves approval logic TS to DB with advisory lock; concurrent approvals must not exceed yearly cap; cross-layer move.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#156",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built: review and test reject/rollback DB functions; mandatory reason, rollback counts in cap.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "PREMISE.md AS-L5-04; task-breakdown.md §1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#157",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 0,
+   "initialSWP": 2,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One list screen modify with usage counter and E2E to detail.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#158",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Screen with dynamically generated parameter form and diff highlighting against replaced version.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#159",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One approve/rollback screen with usage warning and separation-of-duty E2E.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#160",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Tests for yearly cap, concurrent approval, mid-period effectivity, non-retroactivity; concurrency tests.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#161",
+   "primaryDiscipline": "API",
+   "workType": "documentation",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 1,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Design doc for 12 reports (params, columns, formulas, sources, permissions) with customer confirmation; breadth by report count.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#162",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Declarative report framework: params, pagination, CSV with audit, per-report permissions; extensibility requirement.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#163",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions, reconciled against H001 daily totals.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#164",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions per F10-01.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#165",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions per F10-01.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#166",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions per F10-01.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#167",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions per F10-01.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#168",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two report queries with column definitions per F10-01.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#169",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "PDF export for 3 reports, A4 layout with repeated header, Japanese fonts; pagination/font handling; visual match.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#170",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two screens J001/J002, form generated from report declarations, CSV/PDF buttons, E2E over 12 reports.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#171",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Outbox table written in same transaction as business event; transactional atomicity and rollback test.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#172",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Background worker with retry schedule 1/5/15 min, failed status, email service failure simulation.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#173",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 1,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Wires six business event types to notifications with role-based recipients and Critical email; per-event tests.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#174",
+   "primaryDiscipline": "UI",
+   "workType": "documentation",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Doc: wireframes K002/K003 plus config API spec, reviewed; recipient and email toggle scope.",
+   "assumptions": [
+    "Some breadth/complexity details bounded by assumption"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#175",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Read/save config endpoints per event type with audit and permission test.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#176",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One screen K001 with filters and bulk mark-read, E2E.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#177",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One config screen K002 per wireframe, E2E config to notification.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

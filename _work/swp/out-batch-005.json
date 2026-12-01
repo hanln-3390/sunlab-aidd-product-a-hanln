@@ -1,0 +1,968 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-005",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#59",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: one screen B004, allowedNext filtering + required checklist for 許可; state-dependent UI. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#60",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: matrix transitions x grounds x valid_to, special cases suspended-expiry and re-verify fail. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#61",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: one screen, grouping 60/30 + CSV export with audit; ordinary logic. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#62",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: scheduled job: reminders + auto-suspend via change_participant_status, all types; dedupe per milestone, simulated run date. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#64",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: import endpoint with validate/preview/apply/audit, reuse import framework; per-row error isolation, goes through status function. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#65",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: upload, preview, result, error file on B001; ordinary flow over API. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#66",
+   "primaryDiscipline": "Unknown",
+   "workType": "other",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 1: BrSE clarification Q-L4-02, no code; send draft checklist to customer. Complexity 0: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#67",
+   "primaryDiscipline": "Unknown",
+   "workType": "other",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 1: BrSE clarification Q-L4-07, Q&A record only. Complexity 0: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#69",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: LOT-02/05 validation plus official lot code issuance; concurrent issuance must not duplicate, idempotent request id. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#70",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: C001 tablet screen with offline outbox, pending state, filtered shipper list; sync state, online/offline E2E. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#71",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "external-integration"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: label template per paper size, reprint count, real Brother printer from browser. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#73",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: record_judgment: day-lock check even without lot state change, idempotency inputs, DAY_CLOSED; closes prototype hole. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#74",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: C004 tablet: photo capture/compress, offline, reprint label; multiple capabilities in one screen. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#75",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: two screens C002/C003 list+detail with filters and audit; ordinary. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#76",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 0,
+   "initialSWP": 2,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: As-built review + DB function tests for 2 operations; no behavior change. Complexity 0: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#77",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: C006 sync status screen: pending/error/conflict list, resend/cancel; offline state. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#78",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: D001 entry screen: draft/submit, kana buyer search, lot availability; bounded states. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#79",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: add name_kana column + index + search function, active filter; p95 target. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#81",
+   "primaryDiscipline": "API",
+   "workType": "test-design",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: As-built review of confirm_trade vs DT-01 + missing error-branch tests; several branches. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#82",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "concurrency"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 3,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: parallel confirmations on same lot against local Supabase; never negative quantity. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#83",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 1,
+   "initialSWP": 1,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 1: one confirmation area on D004, disable button when buyer invalid. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#84",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: D003 list with 5 filters and CSV export with audit. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#85",
+   "primaryDiscipline": "API",
+   "workType": "test-design",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: As-built review of cancel + restore qty tests and lock-date block. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#87",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: batch endpoint per-row idempotency via UNIQUE client_request_id, partial success, retry after timeout. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#88",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: parameter read and overdue warning flag in audit; modify existing function. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#89",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: E001 bulk grid: keyboard entry, error row marking, resubmit errors. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#90",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: idempotency/partial failure scenarios: network loss, resend, duplicate lot, expired buyer. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#91",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: E002 list + edit history from audit. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#92",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: F001 popup on D004: before/after compare, evidence attachment, warning for finalized bonus period, threshold by origin date. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#93",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: request_correction reads threshold parameter by origin business date, attachment ids; boundary cases. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#95",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: new pending_level2 state, two DB approval functions with SAME_APPROVER/SELF rules. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#96",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: _post_correction generates red/black slips, keeps origin date, adjusts lot quantity; totals must reconcile, day-lock rules. Complexity 3: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#97",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: three endpoints COR-03/04/05, branching by pending state, reject reason. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#98",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: F003 approval screen, show level1 comment, lock buttons by eligibility. Complexity 1: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#99",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: 2-level approval matrix: threshold, after lock, same approver, reject, finalized bonus period. Complexity 2: bounded by stated rules/states; no external or migration risk beyond noted.",
+   "assumptions": [
+    "Scoring from issue body only; prototype state per proto label"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "Dòng 'So với prototype LAB-2: As-built' nghĩa là code đã có trong prototype, task chỉ gồm rà soát và bổ sung test; 'Modify' là sửa code có sẵn; 'New' là làm mới."
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

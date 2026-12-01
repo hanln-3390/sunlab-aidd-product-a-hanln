@@ -1,0 +1,449 @@
+epics:
+  - epic:
+      key: E06
+      title: "F06 Đính chính giao dịch (duyệt 2 cấp)"
+      lab1: F06
+      specs: [F001–F003, COR-01~05, DT-03, ADR-005, DD-01, GAP-13, GAP-14, Q&A No.1]
+      summary: "Yêu cầu đính chính từ giao dịch đã xác nhận, duyệt 2 cấp theo ngưỡng tham số, sinh 赤伝 / 黒伝; ảnh hưởng tới kỳ thưởng đã 確定."
+    items:
+      - key: F06-01
+        title: "F001 popup đính chính trên D004 (ngưỡng cấp 2 tại ngày gốc, cờ kỳ thưởng đã 確定)"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S5
+        specs: [F001, D004, PREMISE LAB-4 C-2, TRD-03]
+        deps: [F06-02]
+        scope:
+          - "So sánh trước / sau trên cùng màn; đính kèm chứng cứ; cảnh báo nếu giao dịch thuộc kỳ thưởng đã 確定 (sẽ thành 前期調整)"
+        done:
+          - "Khớp wireframe D004 phần popup; E2E gửi yêu cầu"
+      - key: F06-02
+        title: "COR-02 request_correction đọc CORR_LEVEL2_THRESHOLD_JPY thay số 500.000 viết cứng"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S5
+        specs: [COR-02, GAP-13, ADR-004, Q&A No.1]
+        deps: [F09B-01]
+        scope:
+          - "Ngưỡng lấy theo ngày nghiệp vụ gốc của giao dịch; nhận attachment_ids"
+        done:
+          - "Test ngay dưới / bằng / trên ngưỡng và sau khóa kỳ"
+      - key: F06-03
+        kind: story
+        title: "DT-03 duyệt đính chính 2 cấp"
+        specs: [DT-03, ADR-005, DD-01, GAP-14]
+      - key: F06-03a
+        parent: F06-03
+        title: "Trạng thái pending_level2 + approve_correction_level1 / level2 (SAME_APPROVER, SELF)"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S5
+        specs: [DT-03, Function spec › approve_correction_level1/2, DD-01]
+        scope:
+          - "Người duyệt ≠ người yêu cầu; cấp 2 ≠ cấp 1; cả 2 là ROLE-SETTLEMENT"
+        done:
+          - "Test DB function đủ nhánh lỗi của Detail Design DT-03"
+      - key: F06-03b
+        parent: F06-03
+        title: "_post_correction sinh 赤伝 / 黒伝 liên kết yêu cầu đính chính"
+        layer: BE
+        proto: New
+        role: BE-01
+        sprint: S5
+        specs: [DT-03, BR-CLOSE-01, FR-CORR-03]
+        deps: [F06-03a]
+        scope:
+          - "Giữ origin_business_date của giao dịch gốc; hoàn / trừ số lượng lot"
+        done:
+          - "Tổng tiền 赤伝 + 黒伝 bằng chênh lệch yêu cầu; test số lượng lot"
+      - key: F06-03c
+        parent: F06-03
+        title: "API COR-03 / COR-04 / COR-05 cho duyệt và từ chối 2 cấp"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S5
+        specs: [COR-03, COR-04, COR-05]
+        deps: [F06-03a]
+        scope:
+          - "COR-04 rẽ theo trạng thái pending / pending_level2; từ chối bắt buộc lý do"
+        done:
+          - "Test API cho cả 2 cấp"
+      - key: F06-03d
+        parent: F06-03
+        title: "Màn F003 duyệt đính chính cấp 1 / cấp 2"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S5
+        specs: [F003, wireframe F003]
+        deps: [F06-03c]
+        scope:
+          - "Hiện bình luận cấp 1 khi duyệt cấp 2; khóa nút với người không đủ điều kiện"
+        done:
+          - "Khớp wireframe F003"
+      - key: F06-03e
+        parent: F06-03
+        title: "Test ma trận duyệt 2 cấp (ngưỡng, sau khóa kỳ, cùng người duyệt, từ chối cấp 2)"
+        layer: QA
+        proto: New
+        role: QA-01
+        sprint: S5
+        specs: [DT-03, Q&A No.1]
+        scope:
+          - "Bao gồm đính chính giao dịch thuộc kỳ thưởng đã 確定 (nối F09A-16)"
+        done:
+          - "Bảng test có kết quả cho từng ô"
+      - key: F06-04
+        title: "F002 danh sách đơn đính chính"
+        layer: FE
+        proto: As-built
+        role: FE-02
+        sprint: S5
+        specs: [F002, COR-01]
+        scope:
+          - "Lọc theo trạng thái gồm pending_level2"
+        done:
+          - "E2E danh sách sau khi thêm trạng thái mới"
+      - key: F06-05
+        title: "[Làm rõ] Q-L4-01 người duyệt cấp 2 là ROLE-SETTLEMENT khác, không thêm 照合事務局長"
+        layer: Clarify
+        proto: New
+        role: BrSE-01
+        sprint: S1
+        specs: [Q-L4-01, ADR-005, DD-01]
+        scope:
+          - "Áp dụng cho duyệt cấp 2 đính chính, mở lại chốt sổ, duyệt phiên bản 業務規程"
+        done:
+          - "Câu trả lời ghi vào Q&A List; nếu KH muốn vai trò riêng thì tạo change request"
+  - epic:
+      key: E07
+      title: "F07 Giao hàng"
+      lab1: F07
+      specs: [G001–G004, DEL-01~05, DT-04, GAP-13, GAP-18, Q&A No.3, Q&A No.17]
+      summary: "Ghi giao hàng nhiều lần trên tablet, ngoại lệ có ảnh, cảnh báo giao chậm, chuyển phần dở dang sang kỳ sau. Ngày hoàn tất giao hàng là căn cứ tính 完納奨励金 (Q&A No.3)."
+    items:
+      - key: F07-01
+        kind: story
+        title: "DT-04 / G002 ghi giao hàng trên tablet"
+        specs: [DT-04, G002, DEL-03]
+      - key: F07-01a
+        parent: F07-01
+        title: "record_delivery: bỏ CHECK 1..5, đọc DELIVERY_MAX_SPLITS, client_request_id, business_date"
+        layer: BE
+        proto: Modify
+        role: BE-02
+        sprint: S5
+        specs: [DT-04, DEL-03, GAP-13, ADR-004, ADR-007]
+        deps: [F09B-01, F00-04]
+        scope:
+          - "Số lần giao tối đa theo tham số hiệu lực ngày nghiệp vụ; lũy kế / còn lại"
+        done:
+          - "Test lần giao thứ N+1 bị chặn; gửi lại offline không ghi trùng"
+      - key: F07-01b
+        parent: F07-01
+        title: "Ghi ngày hoàn tất giao hàng làm căn cứ kỳ tính 完納奨励金 (Q&A No.3)"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S5
+        constraint: true
+        specs: [Q&A No.3, DT-04, DT-06, PREMISE LAB-5 S-02]
+        deps: [F07-01a]
+        scope:
+          - "Lần giao làm số lượng đã giao = số lượng xác nhận thì ghi delivery_completed_on (ngày nghiệp vụ)"
+          - "Đính chính làm thay đổi số lượng → tính lại cờ hoàn tất"
+        done:
+          - "Test giao 1 lần, giao 5 lần, đính chính sau khi hoàn tất"
+      - key: F07-01c
+        parent: F07-01
+        title: "Màn G002 ghi giao hàng trên tablet với offline"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S5
+        specs: [G002, wireframe G002, ADR-007]
+        deps: [F00-05b, F07-01a]
+        scope:
+          - "Hiển thị lần thứ mấy / tối đa; trạng thái chờ gửi"
+        done:
+          - "Khớp wireframe G002"
+      - key: F07-02
+        kind: story
+        title: "G003 ngoại lệ giao hàng (có ảnh, trả hàng)"
+        specs: [G003, DEL-04, DEL-05]
+      - key: F07-02a
+        parent: F07-02
+        title: "API DEL-04 ngoại lệ (loại trả hàng, attachment_ids) và DEL-05 đánh dấu đã xử lý"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S5
+        specs: [DEL-04, DEL-05, ADR-010, FR-DEL-03]
+        deps: [F13-01b, F00-04]
+        scope:
+          - "Ngoại lệ loại return được trừ vào số tiền đủ điều kiện của tiền thưởng (F09A-04)"
+        done:
+          - "Test ghi / xử lý ngoại lệ, offline gửi lại"
+      - key: F07-02b
+        parent: F07-02
+        title: "Màn G003 đăng ký ngoại lệ giao hàng (popup trên G002)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S5
+        specs: [G003, wireframe G002]
+        deps: [F07-02a, F13-01d]
+        scope:
+          - "Chọn lý do từ master, chụp ảnh, nhập ghi chú"
+        done:
+          - "Khớp wireframe"
+      - key: F07-03
+        title: "G001 / G004 danh sách và chi tiết giao hàng"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S5
+        specs: [G001, G004, DEL-01, DEL-02]
+        scope:
+          - "Tiến độ từng giao dịch, lịch sử, ngoại lệ, liên kết thanh quyết toán"
+        done:
+          - "E2E từ danh sách sang chi tiết"
+      - key: F07-04
+        title: "JOB-02 phát hiện giao hàng chậm, cảnh báo Critical theo DELIVERY_DELAY_CRITICAL_HOURS"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S5
+        specs: [JOB-02, GAP-18, Q&A No.17]
+        deps: [F00-06, F09B-01]
+        scope:
+          - "Chạy mỗi 10 phút 02:00–12:00 JST; không cảnh báo trùng cho cùng giao dịch"
+        done:
+          - "Test giả lập giờ; thông báo đi qua outbox (F11-01)"
+      - key: F07-05
+        title: "Chuyển phần giao hàng dở dang sang kỳ sau khi khóa kỳ (Q&A No.3)"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S6
+        constraint: true
+        specs: [Q&A No.3, DT-05, PREMISE LAB-5 S-02]
+        deps: [F07-01b]
+        scope:
+          - "Giao dịch chưa hoàn tất giao hàng khi khóa kỳ không vào số tiền đủ điều kiện của kỳ đó"
+        done:
+          - "Test giao dịch tháng 1 giao xong tháng 2 được tính vào kỳ tháng 2"
+  - epic:
+      key: E08
+      title: "F08 Đối chiếu, chốt sổ & liên kết kế toán"
+      lab1: F08
+      specs: [H001–H006, STL-01~10, DSP-01~04, DT-05, ADR-005, ADR-008, GAP-03, GAP-15, GAP-16, Q&A No.2, Q&A No.9, Q&A No.16]
+      summary: "Bảng đối chiếu ngày, khóa / mở lại ngày nghiệp vụ, tranh chấp có SLA, xuất CSV Shift_JIS qua SFTP."
+    items:
+      - key: F08-01
+        title: "H001 bảng đối chiếu ngày và JOB-04 sinh bảng lúc 10:30 (cảnh báo nếu ngày chưa khóa)"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S6
+        specs: [H001, STL-01, JOB-04, FIG-LOAD-01]
+        deps: [F00-06]
+        scope:
+          - "Xong trước 11:00 với dữ liệu 1 ngày cao điểm; chưa khóa lúc 10:30 → cảnh báo Critical"
+        done:
+          - "Đo thời gian chạy với dữ liệu giả 1 ngày cao điểm"
+      - key: F08-02
+        kind: story
+        title: "DT-05 / H002 chốt sổ ngày"
+        specs: [DT-05, H002, STL-02~04]
+      - key: F08-02a
+        parent: F08-02
+        title: "close_business_day / open_business_day: chặn mở ngày mới khi có yêu cầu mở lại đang chờ"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S6
+        specs: [DT-05, STL-02, STL-03, STL-04, ADR-005]
+        scope:
+          - "STL-02 trả checklist, trạng thái gửi kế toán, yêu cầu mở lại"
+        done:
+          - "Test DB function đủ nhánh của DT-05"
+      - key: F08-02b
+        parent: F08-02
+        title: "Màn H002 chốt sổ: checklist, trạng thái gửi kế toán"
+        layer: FE
+        proto: Modify
+        role: FE-01
+        sprint: S6
+        specs: [H002, wireframe H002]
+        deps: [F08-02a]
+        scope:
+          - "Hiện lý do không khóa được theo từng mục checklist"
+        done:
+          - "Khớp wireframe H002"
+      - key: F08-03
+        kind: story
+        title: "H003 yêu cầu và duyệt mở lại chốt sổ (Q&A No.2)"
+        specs: [H003, STL-08~10, GAP-15, ADR-005]
+      - key: F08-03a
+        parent: F08-03
+        title: "Bảng business_day_reopen_requests + request / decide_business_day_reopen"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S6
+        specs: [DT-05, Function spec › request/decide_business_day_reopen, GAP-15]
+        scope:
+          - "Chỉ khi chưa có batch kế toán pending / sent; 1 yêu cầu chờ / ngày; người duyệt ≠ người yêu cầu"
+        done:
+          - "Test DB function đủ nhánh lỗi"
+      - key: F08-03b
+        parent: F08-03
+        title: "API STL-08 / STL-09 / STL-10 yêu cầu, duyệt, từ chối mở lại"
+        layer: BE
+        proto: New
+        role: BE-02
+        sprint: S6
+        specs: [STL-08, STL-09, STL-10]
+        deps: [F08-03a]
+        scope:
+          - "Từ chối bắt buộc lý do; thông báo cho người yêu cầu"
+        done:
+          - "Test API"
+      - key: F08-03c
+        parent: F08-03
+        title: "Popup H003 trong H002"
+        layer: FE
+        proto: New
+        role: FE-01
+        sprint: S6
+        specs: [H003, wireframe H002]
+        deps: [F08-03b]
+        scope:
+          - "Người yêu cầu và người duyệt thấy nút khác nhau"
+        done:
+          - "Khớp wireframe"
+      - key: F08-03d
+        parent: F08-03
+        title: "Test mở lại chốt sổ: đã có batch pending / sent, 1 yêu cầu / ngày, tự duyệt"
+        layer: QA
+        proto: New
+        role: QA-01
+        sprint: S6
+        specs: [Q&A No.2, ADR-005]
+        scope:
+          - "Kèm kịch bản mở lại ngày thuộc kỳ thưởng chưa 確定"
+        done:
+          - "Kết quả test ghi vào test report sprint"
+      - key: F08-04
+        kind: story
+        title: "H004 / H005 tranh chấp có SLA 5 ngày nghiệp vụ"
+        specs: [H004, H005, DSP-01~04, GAP-16, Q&A No.16]
+      - key: F08-04a
+        parent: F08-04
+        title: "save_dispute trong 1 transaction + hạn SLA theo ngày nghiệp vụ"
+        layer: BE
+        proto: Modify
+        role: BE-03
+        sprint: S6
+        specs: [DSP-02, DSP-04, GAP-16, ADR-003]
+        deps: [F00-08]
+        scope:
+          - "SLA đọc DISPUTE_SLA_BUSINESS_DAYS, trừ ngày nghỉ chợ; gắn attachment_ids"
+        done:
+          - "Test SLA qua cuối tuần và ngày nghỉ"
+      - key: F08-04b
+        parent: F08-04
+        title: "JOB-03 nhắc tranh chấp quá SLA"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S6
+        specs: [JOB-03]
+        deps: [F00-06, F08-04a]
+        scope:
+          - "Chạy 09:00 JST; không nhắc trùng trong ngày"
+        done:
+          - "Test giả lập ngày"
+      - key: F08-04c
+        parent: F08-04
+        title: "Màn H004 / H005 tranh chấp hoàn thiện (đính kèm, lịch sử)"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S6
+        specs: [H004, H005]
+        deps: [F08-04a]
+        scope:
+          - "Hiển thị hạn SLA còn lại; lọc quá hạn"
+        done:
+          - "E2E tạo → cập nhật → đóng"
+      - key: F08-05
+        kind: story
+        title: "H006 liên kết kế toán: CSV Shift_JIS qua SFTP (Q&A No.9)"
+        specs: [H006, STL-05~07, JOB-06, GAP-03, ADR-008]
+      - key: F08-05a
+        parent: F08-05
+        title: "API STL-05 / STL-06 tạo batch pending, chặn khi ngày chưa khóa"
+        layer: BE
+        proto: Modify
+        role: BE-01
+        sprint: S6
+        specs: [STL-05, STL-06, STL-07]
+        scope:
+          - "Batch gồm các ngày đã khóa chưa gửi; trạng thái pending / sent / failed"
+        done:
+          - "Test tạo batch, tạo lại khi failed"
+      - key: F08-05b
+        parent: F08-05
+        title: "JOB-06 worker xuất CSV Shift_JIS, upload SFTP, retry 3 lần"
+        layer: BE
+        proto: New
+        role: BE-03
+        sprint: S6
+        specs: [JOB-06, ADR-008, GAP-03, Q-L4-06]
+        deps: [F00-07, F15-04]
+        scope:
+          - "Ký tự ngoài Shift_JIS báo lỗi rõ dòng; gửi thành công ghi sent và khóa mở lại chốt sổ"
+        done:
+          - "Test với SFTP giả lập trên DEV"
+      - key: F08-05c
+        parent: F08-05
+        title: "Màn H006 lịch sử batch và gửi lại"
+        layer: FE
+        proto: Modify
+        role: FE-02
+        sprint: S6
+        specs: [H006]
+        deps: [F08-05a]
+        scope:
+          - "Hiển thị lỗi gần nhất, tải lại CSV"
+        done:
+          - "E2E tạo batch → thấy trạng thái"
+      - key: F08-05d
+        parent: F08-05
+        title: "Test liên kết kế toán: mất kết nối, sai encoding, gửi trùng"
+        layer: QA
+        proto: New
+        role: QA-02
+        sprint: S6
+        specs: [JOB-06, Q&A No.9]
+        scope:
+          - "Đối chiếu file nhận được với dữ liệu ngày"
+        done:
+          - "Kết quả test ghi vào test report sprint"
+      - key: F08-06
+        title: "[Làm rõ] Q-L4-06 hệ thống kế toán có whitelist IP nguồn cho SFTP không"
+        layer: Clarify
+        proto: New
+        role: BrSE-01
+        sprint: S1
+        specs: [Q-L4-06, ADR-008]
+        scope:
+          - "Hỏi trong workshop interface kế toán cùng Q-L4-03"
+        done:
+          - "Câu trả lời ghi vào Q&A List; F15-04 cấu hình IP tĩnh nếu cần"

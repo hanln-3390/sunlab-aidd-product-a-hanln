@@ -1,0 +1,867 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-001",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#100",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One list filter adds a status value; As-built so only review plus one E2E. Routine.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "As-built = code exists in prototype; task is review plus tests (PREMISE AS-L5-04; task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#101",
+   "primaryDiscipline": "Unknown",
+   "workType": "other",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Clarify task: one question, answer logged in Q&A List, no code. Applies to 3 approval flows but only as a decision.",
+   "assumptions": [],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "Clarify = BrSE clarifies open questions with customer, no code; Doc = design doc (task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#103",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "record_delivery change touches DB CHECK, parameter read and function (several components, 2 layers). Offline resend idempotency and effective-date parameter give stateful edge cases.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#104",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Single rule: record delivery_completed_on and recompute completion flag after corrections. Multiple states (1 vs 5 deliveries, post-completion correction).",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#105",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "One tablet screen (G002) with count/max display and pending-send state. Offline pending state is stateful.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#107",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Two APIs (DEL-04, DEL-05) with attachments and return-deduction rule. Offline resend and exception states.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#108",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One popup with master select, photo capture, note. Standard form validation.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#109",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two screens (G001 list, G004 detail) with progress, history, exceptions, settlement link. Ordinary display logic.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#110",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scheduled job plus threshold parameter plus outbox notification. Windowed schedule, no-duplicate alert and time-simulation tests are background-processing reasoning.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#111",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One rule: unfinished delivery carries into next period at period lock. Period-boundary states.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#112",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Reconciliation table plus JOB-04 job plus critical alert. Performance target for peak day and lock-state branching.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#114",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "close/open business day functions returning checklist, accounting status and reopen requests; guard for pending reopen. All DT-05 branches tested.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#115",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One screen H002 with per-item checklist reasons. Standard display.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#117",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "New table plus two DB functions with guards (no pending batch, one request/day, approver differs). Error branches tested.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#118",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Three ordinary endpoints (request/approve/reject) with mandatory reason and notification.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#119",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One popup with role-dependent buttons. Bounded decision.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#120",
+   "primaryDiscipline": "QA",
+   "workType": "test-design",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Test scenarios for reopen: pending/sent batch, one request/day, self-approval, unconfirmed incentive period. Several flows and states.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#122",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "save_dispute in one transaction plus SLA deadline by business days excluding market holidays; weekend/holiday edge cases.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#123",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One scheduled job at 09:00 with no duplicate reminders per day; date-simulated tests.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#124",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two screens H004/H005 with attachments, history, SLA remaining and overdue filter.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#126",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Two APIs creating pending batch with lock check; pending/sent/failed states and regenerate on failure.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#127",
+   "primaryDiscipline": "Integration",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Worker job producing Shift_JIS CSV, SFTP upload, 3 retries, status update and reopen lock. External accounting SFTP contract and encoding errors give material integration reasoning; Q-L4-06 whitelist open.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#128",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "One screen H006 for batch history, last error, CSV download.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#129",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Three failure scenarios (disconnect, wrong encoding, duplicate send) against accounting link, with file-to-data reconciliation.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#130",
+   "primaryDiscipline": "Unknown",
+   "workType": "other",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Clarify task: ask one question in a workshop, log answer. No code.",
+   "assumptions": [],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "Clarify = BrSE clarifies open questions with customer, no code; Doc = design doc (task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#131",
+   "primaryDiscipline": "Unknown",
+   "workType": "other",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Clarify: workshop covering file format items plus definition of full payment, with sample file confirmation.",
+   "assumptions": [],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "Clarify = BrSE clarifies open questions with customer, no code; Doc = design doc (task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#132",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built payment_deadline logic; review plus 24-month value-table tests; holiday calendar and recalculation of unconfirmed periods add edge cases.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "As-built = code exists in prototype; task is review plus tests (PREMISE AS-L5-04; task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#133",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Modify payment_state_of to add full-payment condition; 8 state combinations tested.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#134",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Change eligibility basis to delivery_completed_on, keep price/red-black slip/return/wholesaler rules; period-boundary and post-completion return cases.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#135",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built rule-version selection with 3 buyer-type rates and threshold; tests for rollback and NO_RULE.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "As-built = code exists in prototype; task is review plus tests (PREMISE AS-L5-04; task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#136",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 2,
+   "initialSWP": 2,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built integer formula; tests for threshold, negatives and 10^10 values. Narrow scope, edge-case rounding.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "As-built = code exists in prototype; task is review plus tests (PREMISE AS-L5-04; task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#137",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 3,
+   "initialSWP": 4,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "As-built calculate_incentives: row lock, rewrite base rows, error codes, audit; serial execution of concurrent runs and rollback on failure need concurrency tests.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [
+    "As-built = code exists in prototype; task is review plus tests (PREMISE AS-L5-04; task-breakdown.md section 1)"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#138",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Recompute finalized past periods with their own version and deadline, write deltas, exclude 36 migrated periods; idempotent repeated corrections.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#140",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Payment file parser with validation of encoding, columns, buyer, period; per-line errors.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#141",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "high",
+   "evidenceStatus": "EXTRACTED",
+   "rationale": "Aggregate multiple payments per buyer/period, compute full-payment date, idempotent re-import by import_batch.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#142",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scheduled JOB-07 on worker with import_batch, audit, error state surfaced to I001 chip and notification; late file and rerun handling.",
+   "assumptions": [],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

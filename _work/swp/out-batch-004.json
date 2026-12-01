@@ -1,0 +1,941 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-004",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#211",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 2,
+   "initialSWP": 8,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 5: mã hóa/che dữ liệu theo từng loại PII, đối chiếu từng dòng checklist với code, trải nhiều bảng/cột và lớp log. Complexity 2: nhiều biện pháp khác nhau theo loại dữ liệu (mã hóa vs thay thế) và che log, nhưng quyết định đã có sẵn trong checklist, không có migration.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#212",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "operational-safety"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 3,
+   "initialSWP": 10,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 5: test p95 nhiều API cộng JOB-04 trên dữ liệu giả 3 năm, kèm kịch bản cao điểm buổi sáng và báo cáo số đo. Complexity 3: phải dựng dữ liệu quy mô lớn và tải đồng thời, ràng buộc thời hạn JOB-04 xong trước 11:00 nên cần lý luận về vận hành.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#213",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 2,
+   "initialSWP": 8,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 5: ba nhóm test (quét tự động, truy cập dữ liệu người khác qua id, upload file độc) trên STG, tiêu chí không còn lỗi High. Complexity 2: thiết kế ca kiểm phân quyền ngang và file độc cần cẩn thận, dùng công cụ quét có sẵn, không tích hợp mới.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#214",
+   "primaryDiscipline": "Unknown",
+   "workType": "documentation",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 1,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 1: một câu hỏi RTO/RPO cần ghi Q&A List và cập nhật ADR-002, không có code. Complexity 1: quyết định có hệ quả bounded (bản sao region khác, tăng chi phí cloud) nhưng việc làm chỉ là soạn câu hỏi và ghi nhận.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#23",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: service worker, manifest PWA và cache app shell cùng master cho 3 màn C001/C004/G002, trải client và deploy. Complexity 3: stateful cache, phải nhận bản deploy mới khi có mạng và mở lại offline, cần lý luận về vòng đời cache và cập nhật phiên bản.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#24",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: outbox IndexedDB lưu client_request_id, business_date, user id, gửi lại theo thứ tự và chặn nhập sau 15 phút, trong một lớp client. Complexity 3: hàng đợi stateful tách theo người dùng, thứ tự replay và nguy cơ gửi nhầm dữ liệu khi đổi user, tính đồng thời giữa offline và online.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#25",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: phân loại kết quả gửi lại (trùng, 競合, DAY_CLOSED), giữ thao tác lỗi cho màn C006, câu tiếng Nhật riêng từng loại. Complexity 2: nhiều trạng thái kết quả và edge case, phụ thuộc outbox (#21) nhưng không có thuật toán khó.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#26",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: ba kịch bản (tắt mạng, đổi người dùng, quá 15 phút) trên tablet 10 inch và máy in nhãn, ghi thiết bị/trình duyệt. Complexity 2: kiểm thử trạng thái offline/outbox trên phần cứng thật cần thiết kế ca cẩn thận, chứng cứ ảnh chụp.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#27",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: khung pg_cron JST cho JOB-01~04, ghi audit entity_type=job, thông báo lỗi cho SYS-ADMIN và xem lịch sử ở L003, trải DB và API. Complexity 2: ghi audit đủ thời điểm/số bản ghi/kết quả và nhánh job lỗi sinh thông báo, một job mẫu trên DEV, khung đã có ADR.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#28",
+   "primaryDiscipline": "API",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-system"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "operational-safety"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 3,
+   "initialSWP": 10,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 5: worker ngoài Vercel cho JOB-05~09 gồm vòng lặp pending, trạng thái/lỗi gần nhất và endpoint health, là một subsystem riêng cross-system. Complexity 3: retry 1/5/15 phút, tắt worker giữa chừng không mất việc nên cần lý luận độ bền hàng đợi và vận hành.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#29",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: hàm ngày làm việc trước/sau và đếm ngày nghiệp vụ trên market_holidays, dùng cho F09A-02 và F08-04a, trong một module. Complexity 2: bỏ Chủ nhật và ngày nghỉ chợ, edge case ngày nghỉ liên tiếp và cuối năm cần test bảng giá trị.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#30",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: khóa lạc quan dùng chung cho các request ghi (gửi updated_at, trả NOT_FOUND tiếng Nhật chung), chạm khung API và lớp dữ liệu. Complexity 2: kiểm tra xung đột ghi đồng thời bằng so sánh updated_at, hành vi đã xác định, test 2 phiên sửa cùng bản ghi.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#32",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: nhiều component dùng chung (bảng, chip trạng thái, alert, định dạng JPY và ngày giờ JST) kèm Storybook và thay vào màn cũ. Complexity 1: quy tắc định dạng rõ (số nguyên JPY, âm dấu −), pattern UI quen thuộc, Modify code có sẵn.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#33",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: layout tablet cho 3 màn C001/C004/G002 (breakpoint, nút tối thiểu 48px, bàn phím số cho ô số lượng). Complexity 1: CSS/responsive theo wireframe LAB-4, không có state hay tích hợp.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#34",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 5,
+   "initialComplexity": 1,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 5: accessibility áp cho nhiều màn (tương phản, focus, label, thao tác bàn phím trên PC), kiểm 10 hạng mục sheet 06_Accessibility. Complexity 1: kỹ thuật chuẩn với công cụ tự động và kiểm tay, không có logic khó.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#35",
+   "primaryDiscipline": "QA",
+   "workType": "infrastructure",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: khung test DB function trên Supabase local, mẫu E2E Playwright và chạy trong CI, kèm README dev, trải DB test và CI. Complexity 2: phải chạy được hai loại test trong CI với Supabase local, cần thiết lập môi trường và phối hợp, nhưng chỉ 1 mẫu mỗi loại.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#36",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: script sinh dữ liệu giả cho 4 loại participant, lot và giao dịch 3 tháng trên DEV/STG, reset một lệnh. Complexity 1: sinh ngẫu nhiên với seed cố định theo Database Design, quan hệ bounded, không dữ liệu thật.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#37",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: khóa tạm sau 5 lần sai trong 15 phút, đếm từ audit_logs, tự mở sau 15 phút, ADM-06 mở tay, chạm auth API và DB. Complexity 2: logic cửa sổ thời gian và các ca biên (lần 6 đúng mật khẩu vẫn từ chối), test sau 15 phút.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#39",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "external-integration"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: API đăng ký và xác minh TOTP, mã khôi phục 1 lần, ghi audit, nâng phiên lên AAL2, trong một lớp API. Complexity 3: tích hợp MFA của Supabase Auth (hợp đồng bên ngoài), trạng thái phiên AAL1 sang AAL2 và mã khôi phục dùng một lần.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#40",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: option aal2 trong khung api() áp cho API của 3 vai trò nhạy cảm, test ma trận vai trò × AAL1/AAL2. Complexity 2: kiểm quyền theo vai trò và mức xác thực với trạng thái phiên, phụ thuộc #18 và #39.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#41",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 2,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: một màn A002 gồm hai luồng (quét QR lần đầu, nhập 6 số) và mã khôi phục, guard để vào I001. Complexity 2: nhiều trạng thái xác thực và đường lỗi, E2E bắt buộc tài khoản SETTLEMENT qua A002.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#42",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: timeout idle 30 phút PC/60 phút tablet và tối đa 12 giờ, nhận diện thiết bị, cảnh báo trước và cảnh báo outbox, chạm client và API. Complexity 2: ba ngưỡng thời gian khác nhau và tương tác với outbox offline, test bằng giả lập thời gian.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#43",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful",
+    "concurrency"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: màn A003 đổi người dùng/chuyển ca trên tablet dùng chung, gắn với outbox, audit và phiên. Complexity 3: outbox của người trước vẫn phải gửi đúng tên người đó, trạng thái stateful và đồng thời giữa hai người dùng, phụ thuộc #24.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#44",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: A004 trang chủ với thẻ số liệu và lối tắt cho 7 vai trò theo dashboard API. Complexity 1: hiển thị theo quyền từng vai trò, không lộ số liệu ngoài quyền, pattern chuẩn, Modify màn rút gọn.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#45",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: hai màn M001/M002 hoàn thiện CRUD tài khoản, gán vai trò, mở khóa kể cả khóa tạm, hiển thị lý do và thời điểm khóa. Complexity 1: CRUD quen thuộc dựa trên API ADM-01~06 và F01-01, Modify màn có sẵn.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#46",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 0,
+   "initialSWP": 2,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: một màn M003 chỉ xem ma trận vai trò × permission, đọc từ ADM-07, lọc theo vai trò. Complexity 0: đọc và hiển thị, không ghi, không trạng thái, Modify màn rút gọn.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#49",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: màn M004 gồm tab theo loại master và lịch ngày nghỉ dạng tháng. Complexity 1: UI quản lý master thông thường, E2E thêm ngày nghỉ rồi 支払期限 đổi đúng, phụ thuộc #48.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#50",
+   "primaryDiscipline": "QA",
+   "workType": "test-execution",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer",
+    "qa-matrix"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 8,
+   "initialComplexity": 1,
+   "initialSWP": 10,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 8: ma trận 82 API × 7 vai trò kiểm cả permission và RLS, mỗi ô phải có kết quả. Complexity 1: ma trận sinh từ API List theo mẫu lặp lại, quy tắc kiểm đơn giản, sai lệch mở thành bug.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#51",
+   "primaryDiscipline": "Unknown",
+   "workType": "documentation",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 1,
+   "initialComplexity": 0,
+   "initialSWP": 1,
+   "confidence": "low",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 1: một câu hỏi Q-L4-04 về idle timeout 60 phút trên tablet dùng chung, ghi Q&A List và cập nhật ADR-009 nếu đổi. Complexity 0: việc BrSE soạn câu hỏi và ghi nhận, không code, không rủi ro kỹ thuật.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [
+    "Không có discipline phù hợp cho việc làm rõ với khách hàng (Clarify) → Unknown, độ tin cậy low theo contract."
+   ],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#52",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "single-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: một màn B001 danh sách người tham gia với lọc sắp hết hạn, chip trạng thái và ngày hết hạn. Complexity 1: mốc ngày đọc từ tham số 業務規程 (PTY-01), bao gồm 卸売, logic lọc bounded, phụ thuộc #153.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#53",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: màn B002 đăng ký/sửa hồ sơ (PTY-02, PTY-04), gửi updated_at khi lưu, basis do server tính, chạm FE và API. Complexity 2: khóa lạc quan, mã và loại bất biến sau khi tạo, xử lý NOT_FOUND khi hai người sửa cùng hồ sơ, phụ thuộc #30.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#54",
+   "primaryDiscipline": "UI",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 1,
+   "initialSWP": 4,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: màn B003 chi tiết gồm lịch sử trạng thái kèm checklist và file, giao dịch gần nhất, ghi audit xem PII phối hợp F12-01. Complexity 1: hiển thị dữ liệu theo API có sẵn, Modify, ghi audit là bước bounded.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#56",
+   "primaryDiscipline": "DB",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component",
+    "cross-layer"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 3,
+   "initialSWP": 6,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: một DB function change_participant_status và participant_allowed_transitions, ghi lịch sử cùng transaction, trải DB và API. Complexity 3: máy trạng thái nhiều quy tắc (gỡ tạm dừng 登録, 許可 đủ checklist, 承認 qua reexamination, không active khi valid_to đã qua), test mọi cặp trạng thái/căn cứ.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#57",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "stateful"
+   ],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: lưu checklist gỡ tạm dừng lấy từ 業務規程 nguyên văn trong checked_conditions kèm rule_version_id, chạm DB và API. Complexity 2: lưu theo phiên bản tại thời điểm thao tác, đổi phiên bản không làm sai lịch sử cũ, phụ thuộc #151 và #56.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [],
+   "splitRecommended": false,
+   "splitReason": null
+  },
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#58",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": [
+    "multi-component"
+   ],
+   "complexitySignature": [
+    "routine"
+   ],
+   "initialScope": 2,
+   "initialComplexity": 1,
+   "initialSWP": 3,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 2: API PTY-05 đổi trạng thái gắn attachment_ids vào dòng lịch sử và map lỗi DB sang tiếng Nhật, trong một endpoint. Complexity 1: ghép file đã upload và ánh xạ lỗi theo mẫu, Modify, test 3 căn cứ, phụ thuộc #56 và #185.",
+   "assumptions": [
+    "Phạm vi suy ra từ body ngắn của backlog"
+   ],
+   "gaps": [],
+   "supportingEvidence": [
+    "contextFacts: ý nghĩa Modify / Clarify theo task-breakdown section 1"
+   ],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

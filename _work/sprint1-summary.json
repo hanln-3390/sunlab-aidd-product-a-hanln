@@ -1,0 +1,117 @@
+{
+ "total_swp": 68,
+ "total_hours": 260.0,
+ "done_swp": 45,
+ "rows": [
+  {
+   "day": 0,
+   "date": "start",
+   "ideal": 68.0,
+   "remaining": 68,
+   "remaining_h": 260.0,
+   "done_issues": 0
+  },
+  {
+   "day": 1,
+   "date": "2027-01-11",
+   "ideal": 61.2,
+   "remaining": 68,
+   "remaining_h": 260.0,
+   "done_issues": 0
+  },
+  {
+   "day": 2,
+   "date": "2027-01-12",
+   "ideal": 54.4,
+   "remaining": 68,
+   "remaining_h": 260.0,
+   "done_issues": 0
+  },
+  {
+   "day": 3,
+   "date": "2027-01-13",
+   "ideal": 47.6,
+   "remaining": 62,
+   "remaining_h": 237.0,
+   "done_issues": 1
+  },
+  {
+   "day": 4,
+   "date": "2027-01-14",
+   "ideal": 40.8,
+   "remaining": 52,
+   "remaining_h": 199.0,
+   "done_issues": 5
+  },
+  {
+   "day": 5,
+   "date": "2027-01-15",
+   "ideal": 34.0,
+   "remaining": 47,
+   "remaining_h": 180.0,
+   "done_issues": 6
+  },
+  {
+   "day": 6,
+   "date": "2027-01-18",
+   "ideal": 27.2,
+   "remaining": 34,
+   "remaining_h": 130.0,
+   "done_issues": 10
+  },
+  {
+   "day": 7,
+   "date": "2027-01-19",
+   "ideal": 20.4,
+   "remaining": 29,
+   "remaining_h": 111.0,
+   "done_issues": 11
+  },
+  {
+   "day": 8,
+   "date": "2027-01-20",
+   "ideal": 13.6,
+   "remaining": 24,
+   "remaining_h": 92.0,
+   "done_issues": 12
+  },
+  {
+   "day": 9,
+   "date": "2027-01-21",
+   "ideal": 6.8,
+   "remaining": 23,
+   "remaining_h": 88.0,
+   "done_issues": 13
+  },
+  {
+   "day": 10,
+   "date": "2027-01-22",
+   "ideal": 0.0,
+   "remaining": 23,
+   "remaining_h": 88.0,
+   "done_issues": 13
+  }
+ ],
+ "by_status": {
+  "Done": {
+   "issues": 13,
+   "swp": 45
+  },
+  "In Review": {
+   "issues": 2,
+   "swp": 7
+  },
+  "In Progress": {
+   "issues": 3,
+   "swp": 11
+  },
+  "Blocked": {
+   "issues": 2,
+   "swp": 4
+  },
+  "Todo": {
+   "issues": 1,
+   "swp": 1
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "schemaVersion": "2.0",
+ "scoringModel": "standard-work-point",
+ "scoringModelVersion": "swp-matrix-v2",
+ "batchId": "batch-006",
+ "assessments": [
+  {
+   "sourceType": "github",
+   "issueRef": "hanln-3390/sunlab-aidd-product-a-hanln#48",
+   "primaryDiscipline": "API",
+   "workType": "feature",
+   "scopeSignature": ["multi-component"],
+   "complexitySignature": ["stateful"],
+   "initialScope": 3,
+   "initialComplexity": 2,
+   "initialSWP": 5,
+   "confidence": "medium",
+   "evidenceStatus": "INFERRED",
+   "rationale": "Scope 3: CRUD API cho 4 loại master (bến, mặt hàng, lý do ngoại lệ, ngày nghỉ chợ) trong cùng lớp API/DB, kèm test quyền và audit. Complexity 2: không xóa cứng master đang được tham chiếu và phải cảnh báo khi đổi ngày nghỉ của tháng đã tính thưởng (trạng thái phụ thuộc dữ liệu khác).",
+   "assumptions": ["Mỗi loại master là 1 nhóm endpoint CRUD tương tự nhau; chưa có đặc tả API chi tiết (issue ghi 'chưa có trong API List LAB-4')."],
+   "gaps": ["Không có đặc tả request/response cho API master ở LAB-4."],
+   "supportingEvidence": ["contextFacts[0]: 'New' nghĩa là làm mới (PREMISE.md AS-L5-04)."],
+   "splitRecommended": false,
+   "splitReason": null
+  }
+ ]
+}

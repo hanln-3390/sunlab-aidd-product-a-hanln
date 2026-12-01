@@ -1,0 +1,54 @@
+A001|F01. Xác thực & phân quyền|ログイン
+A002|F01. Xác thực & phân quyền|多要素認証
+A003|F01. Xác thực & phân quyền|シフト切替
+A004|F01. Xác thực & phân quyền|役割別ホーム
+B001|F02. Người tham gia (許可/承認)|参加者一覧
+B002|F02. Người tham gia (許可/承認)|参加者登録・編集
+B003|F02. Người tham gia (許可/承認)|参加者詳細
+B004|F02. Người tham gia (許可/承認)|資格状態変更
+B005|F02. Người tham gia (許可/承認)|期限切れ間近一覧
+C001|F03. Tiếp nhận lot & thẩm định|ロット受付
+C002|F03. Tiếp nhận lot & thẩm định|ロット一覧
+C003|F03. Tiếp nhận lot & thẩm định|ロット詳細
+C004|F03. Tiếp nhận lot & thẩm định|目利き・下見結果登録
+C005|F03. Tiếp nhận lot & thẩm định|ロット属性調整
+C006|F03. Tiếp nhận lot & thẩm định|オフライン同期状況
+D001|F04. Giao dịch 相対|相対取引入力
+D002|F04. Giao dịch 相対|相対取引確定
+D003|F04. Giao dịch 相対|相対取引一覧
+D004|F04. Giao dịch 相対|相対取引詳細・取消
+E001|F05. Ghi nhận kết quả せり|せり結果登録
+E002|F05. Ghi nhận kết quả せり|せり結果一覧
+F001|F06. Đính chính giao dịch|訂正申請
+F002|F06. Đính chính giao dịch|訂正申請一覧
+F003|F06. Đính chính giao dịch|訂正承認
+G001|F07. Giao hàng|引渡し一覧
+G002|F07. Giao hàng|引渡し記録
+G003|F07. Giao hàng|引渡し例外登録
+G004|F07. Giao hàng|引渡し詳細
+H001|F08. Đối chiếu & chốt sổ|日次照合表
+H002|F08. Đối chiếu & chốt sổ|日次締め
+H003|F08. Đối chiếu & chốt sổ|締め解除申請・承認
+H004|F08. Đối chiếu & chốt sổ|紛争一覧
+H005|F08. Đối chiếu & chốt sổ|紛争詳細
+H006|F08. Đối chiếu & chốt sổ|会計連携データ出力
+I001|F09. Tiền thưởng & quy định|完納奨励金計算
+I002|F09. Tiền thưởng & quy định|奨励金結果一覧
+I003|F09. Tiền thưởng & quy định|規則・料率版一覧
+I004|F09. Tiền thưởng & quy định|規則版起票
+I005|F09. Tiền thưởng & quy định|規則版承認・ロールバック
+J001|F10. Báo cáo|帳票一覧
+J002|F10. Báo cáo|帳票表示・CSV出力
+K001|F11. Thông báo|通知一覧
+K002|F11. Thông báo|通知設定
+K003|F11. Thông báo|通知送信履歴
+L001|F12. Audit trail|監査ログ検索
+L002|F12. Audit trail|監査ログ詳細
+L003|F12. Audit trail|運用ログ
+M001|F01. Quản trị tài khoản|アカウント一覧
+M002|F01. Quản trị tài khoản|アカウント登録・権限設定
+M003|F01. Quản trị tài khoản|役割権限マトリクス
+M004|F01. Quản trị tài khoản|マスタ管理
+M005|F13. Chứng từ & lưu trữ|証憑検索・復元依頼
+N001|F14. Chuyển đổi dữ liệu|移行データ取込
+N002|F14. Chuyển đổi dữ liệu|移行照合レポート

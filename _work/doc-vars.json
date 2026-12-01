@@ -1,0 +1,23 @@
+{
+ "LAB1_TOTAL_H": "8,575.0",
+ "LAB1_TOTAL_MM": "61.25",
+ "LAB5_TOTAL_H": "7,120.0",
+ "LAB5_TOTAL_MM": "50.86",
+ "DIFF_MM": "-10.39",
+ "COMPARE_SUMMARY": "Phần giảm chủ yếu do detail design đã làm ở LAB-4 (−591,5 giờ ≈ −4,2 MM) và tái dùng code prototype (PREMISE AS-L5-04: F03, F04, F07, F10). Phần tăng nằm đúng ở chỗ có ràng buộc đặc thù: 完納奨励金 + 業務規程 (+154,5 giờ), đính kèm / lưu trữ, thông báo và bảo mật đăng nhập. **Đề xuất của PL:** giữ cam kết 61,25 MM với khách; dùng khoảng 10,4 MM chênh làm dự phòng cho 3 rủi ro ước thiếu đã nêu (migration, 12 báo cáo chưa có thiết kế, chất lượng thật của code prototype) cho tới khi có velocity của 2–3 sprint đầu (Sprint 1 đạt 45/68 SWP).",
+ "SWP_ISSUES": 177,
+ "SWP_TOTAL": 769,
+ "CALIBRATION_STATUS": "accepted",
+ "K_HOURS": "3.8",
+ "RATIO_RANGE": "2.8–8.4 giờ / SWP",
+ "SWP_RANGE_FOR_4_24H": "1–6",
+ "LEAVES_OVER_24H": "**10 task lá vượt 24 giờ** (SWP ≥ 7): [[F15-10]] 38 giờ, [[F14-08]] 38 giờ, [[F01-09]] 38 giờ, [[F00-07]] 38 giờ, [[F14-06b]] 34 giờ, [[F15-11]] 30.5 giờ, [[F15-09]] 30.5 giờ, [[F15-08]] 30.5 giờ, [[F15-02]] 30.5 giờ, [[F09A-15]] 30.5 giờ. Theo nguyên tắc chia task, các task này sẽ được tách sub-issue ở buổi sprint planning của sprint chứa chúng (đã ghi vào rủi ro / việc tiếp theo).",
+ "S1_TOTAL_SWP": 68,
+ "S1_DONE_SWP": 45,
+ "S1_DONE_PCT": 66,
+ "S1_REMAINING_SWP": 23,
+ "S1_TOTAL_HOURS": "260",
+ "SWP_REPORT_FILE": "reports/swp-report.html",
+ "SWP_REPORT_PAGES_URL": "https://hanln-3390.github.io/sunlab-aidd-product-a-hanln/reports/swp-report.html",
+ "INCOGNITO_CHECK": "chưa kiểm"
+}
