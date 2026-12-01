@@ -19,5 +19,5 @@
  "S1_TOTAL_HOURS": "260",
  "SWP_REPORT_FILE": "reports/swp-report.html",
  "SWP_REPORT_PAGES_URL": "https://hanln-3390.github.io/sunlab-aidd-product-a-hanln/reports/swp-report.html",
- "INCOGNITO_CHECK": "chưa kiểm"
+ "INCOGNITO_CHECK": "Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**"
 }

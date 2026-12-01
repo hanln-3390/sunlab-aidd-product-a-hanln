@@ -19,7 +19,7 @@
 | GitHub Project | https://github.com/users/hanln-3390/projects/1 |
 | Báo cáo HTML của skill chấm SWP | [reports/](reports/) (reports/swp-report.html) |
 
-Đã mở thử repo, Project và báo cáo HTML bằng cửa sổ ẩn danh (không đăng nhập): chưa kiểm.
+Đã mở thử repo, Project và báo cáo HTML bằng cửa sổ ẩn danh (không đăng nhập): Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**.
 
 ## Cấu trúc repo
 

@@ -1,0 +1,3 @@
+{
+ "text": "Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**"
+}
