@@ -17,7 +17,7 @@ Skill chọn 5 issue đại diện theo luật cố định trong code của ski
 **Không sửa issue nào. Vì sao giữ nguyên:**
 - PL chọn **giữ nguyên điểm skill cho cả 5 issue (accept-all)**. Quyết định đưa ra ngày 01/12/2026, trong lần hỏi duy nhất trước khi chạy chấm điểm (người làm phải rời máy, nên không review từng issue).
 - Bù lại, điểm được kiểm chéo theo 2 cách:
-  - Đối chiếu từng issue mẫu với spec LAB-4, ghi ở cột "Lý do" (do AI soạn, chờ PL xác nhận).
+  - Đối chiếu từng issue mẫu với spec LAB-4, ghi ở cột "Lý do" (do AI soạn; PL đã đọc và xác nhận cả 5 ngày 02/12/2026).
   - Đối chiếu với giờ LAB-1 của 9 dòng tương ứng 1-1 (§2). Tỷ lệ giờ / SWP nằm trong khoảng {{var:RATIO_RANGE}}: 8/9 dòng ở mức 0,7–1,7 lần trung vị.
   - Riêng [[F07-05]] (chuyển giao hàng dở dang sang kỳ sau) lệch 2,2 lần. Lý do: sau quyết định PREMISE S-02, phần việc mà dòng LAB-1 gộp chung nay chia sang [[F07-01b]] và [[F09A-04]]. Đây không phải lỗi chấm của skill, nhưng nên xem lại F07-05 khi sprint planning Sprint 6. Bỏ dòng này thì k = 3,6 thay vì 3,8 (chênh khoảng 5%), nên giữ trung vị của 9 dòng.
 - Vì không có hiệu chỉnh, không phát sinh luật lan truyền nào. Các issue khác giữ nguyên điểm ban đầu.

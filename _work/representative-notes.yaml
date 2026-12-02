@@ -1,5 +1,5 @@
 # Ghi chú kiểm tra cho 5 issue mẫu (cột "Lý do" của estimate.md §1).
-# PL quyết định accept-all trước khi chạy chấm (01/12/2026). Ghi chú dưới đây do AI soạn khi đối chiếu với spec LAB-4, chờ PL xác nhận.
+# PL quyết định accept-all trước khi chạy chấm (01/12/2026). Ghi chú dưới đây do AI soạn khi đối chiếu với spec LAB-4; PL đã đọc và xác nhận cả 5 ngày 02/12/2026.
 F01-10: "Giữ: 1 câu hỏi cho 1 buổi họp, ghi Q&A, cập nhật ADR-009 nếu đổi; không code. 1 SWP ≈ 4 giờ đủ cho soạn câu hỏi + họp + ghi lại"
 F11-08: "Giữ: 1 màn mới (K003) + 1 thao tác ghi (gửi lại có audit), trạng thái đơn giản (lọc failed). Tương đương mức 1 màn danh sách có 1 thao tác của LAB-1"
 F15-10: "Giữ mức khó (dựng dữ liệu giả quy mô 3 năm + kịch bản cao điểm + đo JOB-04 trước 11:00). Nhưng ≈ 38 giờ vượt ngưỡng 24 giờ → tách 'dựng dữ liệu' / 'chạy đo + báo cáo' khi lập kế hoạch Sprint 9"

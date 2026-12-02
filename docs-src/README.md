@@ -1,6 +1,6 @@
 # Product A · LAB-5 — Break task, GitHub Project và báo cáo tiến độ
 
-**Dự án:** Hệ thống hỗ trợ giao dịch và giao hàng chợ thủy sản (khách hàng hư cấu: 桜水産市場) · **Mã học viên:** hanln-3390 · **Đề:** Product A — sàn đấu giá thủy sản
+**Dự án:** Hệ thống hỗ trợ giao dịch và giao hàng chợ thủy sản (khách hàng hư cấu: 桜水産市場) · **Mã học viên:** B123390 · **Đề:** Product A — sàn đấu giá thủy sản
 
 > Mọi dữ liệu trong repo là dữ liệu giả lập của bài tập. Không có dữ liệu thật, dữ liệu cá nhân hay khóa bí mật. Repo không chép nội dung RFP: chỉ trích mã yêu cầu (FR-…, BR-…, Q&A No.…) và tóm tắt bằng lời của người làm.
 

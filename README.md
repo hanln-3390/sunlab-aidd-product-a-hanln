@@ -1,6 +1,6 @@
 # Product A · LAB-5 — Break task, GitHub Project và báo cáo tiến độ
 
-**Dự án:** Hệ thống hỗ trợ giao dịch và giao hàng chợ thủy sản (khách hàng hư cấu: 桜水産市場) · **Mã học viên:** hanln-3390 · **Đề:** Product A — sàn đấu giá thủy sản
+**Dự án:** Hệ thống hỗ trợ giao dịch và giao hàng chợ thủy sản (khách hàng hư cấu: 桜水産市場) · **Mã học viên:** B123390 · **Đề:** Product A — sàn đấu giá thủy sản
 
 > Mọi dữ liệu trong repo là dữ liệu giả lập của bài tập. Không có dữ liệu thật, dữ liệu cá nhân hay khóa bí mật. Repo không chép nội dung RFP: chỉ trích mã yêu cầu (FR-…, BR-…, Q&A No.…) và tóm tắt bằng lời của người làm.
 
@@ -21,7 +21,7 @@
 
 Báo cáo HTML xem trực tiếp (GitHub Pages): https://hanln-3390.github.io/sunlab-aidd-product-a-hanln/reports/swp-report.html
 
-**Kiểm truy cập không đăng nhập:** Claude đã kiểm bằng request **không đăng nhập** (curl không kèm token) ngày 01/12/2026: repo, Project, file báo cáo trong repo, trang Pages của báo cáo và ảnh burndown đều trả HTTP 200. **[CẦN BẠN XÁC NHẬN: tự mở thử 3 link trên bằng cửa sổ ẩn danh rồi sửa dòng này trong docs-src/README.md]**
+**Kiểm truy cập không đăng nhập:** PL đã mở thử bằng **cửa sổ ẩn danh** (không đăng nhập) ngày 02/12/2026: repo, Project và trang báo cáo HTML (GitHub Pages) đều xem được. Trước đó, ngày 01/12/2026, Claude cũng kiểm bằng request không kèm token (curl): repo, Project, file báo cáo trong repo, trang Pages và ảnh burndown đều trả HTTP 200.
 
 ## Cấu trúc repo
 

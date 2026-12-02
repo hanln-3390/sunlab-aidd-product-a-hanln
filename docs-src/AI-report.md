@@ -17,7 +17,7 @@ Công cụ: **Claude Code** (VS Code extension, model Claude Opus 5.5) làm agen
 
 ### Con người review ở đâu
 
-Người làm có rất ít thời gian trước máy, nên các câu cần quyết định được **gom vào 2 lần hỏi**:
+Người làm có rất ít thời gian trước máy, nên các câu cần quyết định được **gom vào 3 lần hỏi**:
 1. **Ba quyết định thiết kế phát sinh khi break:**
    - Q&A No.3 mâu thuẫn DT-06 → theo Q&A (PREMISE S-02).
    - Kiểm "trả đủ" cho 完納 (AS-L5-01).
@@ -29,8 +29,13 @@ Người làm có rất ít thời gian trước máy, nên các câu cần quy�
    - Bật GitHub Pages.
    - Câu neo viết nháp.
    - Cho AI tự ghi Project, giả lập sprint và push.
+3. **Trước khi nộp (02/12/2026):**
+   - Tự mở repo, Project và báo cáo HTML bằng cửa sổ ẩn danh: cả 3 xem được.
+   - Đọc và xác nhận cột "Lý do" của 5 issue mẫu (estimate.md §1).
+   - Câu neo: xác nhận chưa có kinh nghiệm ở dự án thật.
+   - Mã học viên.
 
-> Hạn chế cần nói rõ: 5 issue đại diện **không được người xem từng issue** trước khi chốt. PL chọn accept-all từ trước, vì phải rời máy. Cột "Lý do" ở estimate.md §1 do AI soạn và đang chờ PL xác nhận.
+> Hạn chế cần nói rõ: 5 issue đại diện **không được người xem từng issue** trước khi chốt. PL chọn accept-all từ trước, vì phải rời máy. Cột "Lý do" ở estimate.md §1 do AI soạn; PL đọc lại và xác nhận cả 5 vào hôm sau (02/12/2026), khi điểm đã ghi lên Project.
 
 ### Vấn đề phát hiện trong output của AI và cách xử lý
 
@@ -55,32 +60,25 @@ Người làm có rất ít thời gian trước máy, nên các câu cần quy�
 - **Phần tất định của skill** (selection, validator, calibration, renderer) bắt được lỗi contract mà LLM tự kiểm bỏ qua. Ngược lại, lỗi nội dung (rationale mơ hồ) chỉ người / kiểm tra có chủ đích mới thấy. Hai lớp này bổ sung cho nhau.
 
 **Chỗ chưa tốt, cần cải thiện khi làm thật**
-- **Review issue đại diện bị rút gọn thành accept-all** vì người không có mặt. Khi làm thật nên giữ ít nhất 15 phút review 5 issue và xem thêm 10 issue SWP cao nhất trước khi ghi lên board.
+- **Review issue đại diện bị rút gọn thành accept-all** vì người không có mặt; PL chỉ đọc lại lý do vào hôm sau, khi điểm đã lên board. Khi làm thật nên giữ ít nhất 15 phút review 5 issue và xem thêm 10 issue SWP cao nhất trước khi ghi lên board.
 - **Worker có quyền đọc / ghi file** thay vì không có tool như contract của skill, để không phải dán khoảng 200KB qua prompt. Rủi ro prompt-injection thấp vì dữ liệu là backlog tự viết, nhưng với issue của khách thật thì nên dùng worker không tool.
 - **Burndown là giả lập.** GitHub Insights dùng ngày thật nên không dùng được. Thao tác trên GitHub mang ngày làm bài (12/2026), không phải ngày sprint.
 - **Chi phí:** 5 sub-agent khoảng 450k token cho 1 lượt chấm. Lần sau chấm lại chỉ phần issue thay đổi.
 - **Chưa có ý tưởng tốt** cho việc để skill thấy "khối lượng dữ liệu" (migration, báo cáo) ngoài cách viết số liệu đó vào thân issue.
 
-## Câu neo (bản nháp — [CẦN BẠN XÁC NHẬN])
+## Câu neo
 
-> Các câu neo hỏi về **kinh nghiệm thật** của người làm. Bản nháp dưới đây chỉ dựa trên những gì làm trong LAB-5 (giả lập), không thay cho câu trả lời về dự án thật. Người làm cần sửa / bổ sung trước khi nộp.
+> Các câu neo hỏi về **kinh nghiệm ở dự án thật**. Người làm xác nhận ngày 02/12/2026: **chưa có** kinh nghiệm này ở dự án thật, cho cả 4 câu. Phần dưới ghi kinh nghiệm hiện có, chỉ từ LAB-5 (giả lập).
 
-- **P2-07 ✍ ★ (vận hành / giám sát dự án AIDD ở vai trò quản lý):**
-  - Trong LAB-5, người làm ở vai trò PL giám sát AI làm phần thực thi: sinh backlog, script, chấm SWP, báo cáo.
+- **P2-07 ✍ ★ (vận hành / giám sát dự án AIDD ở vai trò quản lý):** **Chưa ở dự án thật.** Kinh nghiệm hiện có là LAB-5:
+  - Ở vai trò PL, giám sát AI làm phần thực thi: sinh backlog, script, chấm SWP, báo cáo.
   - Người giữ các quyết định: 3 quyết định thiết kế, phạm vi quyền GitHub, chính sách review SWP, cho phép công khai.
-  - [CẦN BẠN XÁC NHẬN: có / chưa có kinh nghiệm dự án thật, ví dụ]
-- **P2-11 ★ (đánh giá độ tin cậy báo cáo do AI tổng hợp, nhận ra chỗ tô hồng / bỏ sót):**
-  - Trong LAB-5 đã bắt được 3 chỗ AI viết "đẹp hơn dữ liệu":
-    - Câu "không dòng nào lệch quá 2 lần".
-    - Rationale mơ hồ đi qua được validator.
-    - Phần giảm effort lớn (−10,4 MM) mà không nêu rủi ro ước thiếu.
+- **P2-11 ★ (đánh giá độ tin cậy báo cáo do AI tổng hợp, nhận ra chỗ tô hồng / bỏ sót):** **Chưa với báo cáo release thật.** Kinh nghiệm hiện có là LAB-5, đã bắt được 3 chỗ AI viết "đẹp hơn dữ liệu":
+  - Câu "không dòng nào lệch quá 2 lần".
+  - Rationale mơ hồ đi qua được validator.
+  - Phần giảm effort lớn (−10,4 MM) mà không nêu rủi ro ước thiếu.
   - Cả 3 đã sửa trước khi công bố (§2, dòng 4, 5, 7).
-  - [CẦN BẠN XÁC NHẬN: trải nghiệm với báo cáo release thật]
-- **P2-12 (quality gate AI đạt + người review đạt rồi mới quyết định):**
-  - LAB-5 dùng cổng 2 lớp ở bước chấm SWP: validator tất định của skill + quyết định của PL (accept-all).
+- **P2-12 (quality gate AI đạt + người review đạt rồi mới quyết định):** **Chưa.** LAB-5 có cổng kiểm, nhưng không có quyết định release phần mềm:
+  - Bước chấm SWP dùng cổng 2 lớp: validator tất định của skill + quyết định của PL (accept-all).
   - Trước khi push có cổng kiểm: không có RFP / bí mật / dữ liệu cá nhân, chỉ đúng owner cá nhân.
-  - Không có quyết định release phần mềm.
-  - [CẦN BẠN XÁC NHẬN]
-- **P2-13 ✍ ★ (dùng AI tổng hợp báo cáo cho một đợt release):**
-  - LAB-5 dùng AI tổng hợp báo cáo tiến độ sprint (trạng thái, burndown, rủi ro) từ dữ liệu Project, chứ chưa phải báo cáo release.
-  - [CẦN BẠN XÁC NHẬN: dự án thật nếu có]
+- **P2-13 ✍ ★ (dùng AI tổng hợp báo cáo cho một đợt release):** **Chưa ở dự án thật.** LAB-5 dùng AI tổng hợp báo cáo tiến độ sprint (trạng thái, burndown, rủi ro) từ dữ liệu Project, chưa phải báo cáo release.
